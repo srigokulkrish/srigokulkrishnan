@@ -1,0 +1,8 @@
+# The site is prebuilt: run `python3 _build/build.py` and commit the output. Netlify serves the repo root as-is.
+# Security headers and redirects are generated into _headers and _redirects by the build.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

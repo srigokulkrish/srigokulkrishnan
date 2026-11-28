@@ -1,22 +1,26 @@
 {
   "title": "Happenous",
-  "tagline": "Your next plan is already happening",
+  "tagline": "An activity-first social platform that brings people together through real-world experiences",
   "meta": [
     [
       "Type",
-      "Product"
+      "My product"
     ],
     [
       "Role",
-      "Founder · design and development"
+      "Founder · product, design, engineering"
     ],
     [
       "Platform",
-      "Android · iPhone coming soon"
+      "Android"
     ],
     [
       "Market",
       "Twenty Indian cities"
+    ],
+    [
+      "Built",
+      "Sep 2026 onwards · 559 commits"
     ],
     [
       "Status",
@@ -30,19 +34,44 @@
     ],
     [
       "Visit happenous.com",
-      "https://www.happenous.com"
+      "https://happenous.com"
     ]
   ],
   "hero": "./assets/img/happenous/primary.png",
   "sections": [
     {
-      "heading": "Off the screen, on purpose",
+      "heading": "Why the product exists",
       "body": [
         {
           "p": "Most social apps are designed to keep you on the screen. Happenous is designed to get you off it. It's an activity-first social network for meeting people in real life: runs, badminton, coffee, photo walks. You see what people near you are actually doing, ask to join the Crew, and go."
         },
         {
           "p": "The question it answers is simple: what can I actually do today? It rewards real-world action, never time spent in the app."
+        },
+        {
+          "img": "./assets/img/happenous/crew-football.jpg",
+          "caption": "Designed to get people off the screen and into the same place."
+        }
+      ]
+    },
+    {
+      "heading": "Target users",
+      "body": [
+        {
+          "pairs": [
+            [
+              "People",
+              "One account type. Roles are per Activity: Host, Crew member or requester."
+            ],
+            [
+              "Hosts",
+              "Post an Activity in three steps and decide who joins."
+            ],
+            [
+              "Administrators",
+              "Separate accounts with six roles, from Support to Super admin, in a moderation console."
+            ]
+          ]
         }
       ]
     },
@@ -80,11 +109,27 @@
               "caption": "What's happening nearby."
             }
           ]
+        },
+        {
+          "gallery": [
+            {
+              "img": "./assets/img/happenous/journey-find.jpg",
+              "caption": "Find an Activity nearby."
+            },
+            {
+              "img": "./assets/img/happenous/journey-join.jpg",
+              "caption": "Join the Crew."
+            },
+            {
+              "img": "./assets/img/happenous/journey-show-up.jpg",
+              "caption": "Show up and check in."
+            }
+          ]
         }
       ]
     },
     {
-      "heading": "Designed around trust",
+      "heading": "Design challenges",
       "body": [
         {
           "sub": "A location is two locations"
@@ -107,12 +152,10 @@
         {
           "img": "./assets/img/happenous/card-out-of-app.jpg",
           "caption": "Life happens outside the feed."
-        }
-      ]
-    },
-    {
-      "heading": "Words are part of the design",
-      "body": [
+        },
+        {
+          "sub": "Words are part of the design"
+        },
         {
           "p": "The vocabulary is load-bearing and used the same way in the app, the website and the code. Choosing it was a design decision, because each word sets an expectation about how people relate to each other."
         },
@@ -194,10 +237,204 @@
       ]
     },
     {
-      "heading": "Under the hood",
+      "heading": "Engineering challenges",
       "body": [
         {
-          "p": "An Expo and React Native app with expo-router, an Express and TypeScript API on PostgreSQL with PostGIS for the location rules, a React moderation console for administrators, and a static marketing site. Everything runs on Google Cloud."
+          "list": [
+            "Location privacy: discovery must work on an approximate area without ever touching the real meeting point.",
+            "Proof of attendance: a rotating code that works offline at a park with no signal, and syncs later.",
+            "Lifecycle correctness: Activities move through many states, and a wrong transition breaks trust for a whole Crew.",
+            "Scheduled work: reminders, expiries and retention run every few minutes, safely, on serverless infrastructure."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technical architecture",
+      "body": [
+        {
+          "diagram": [
+            [
+              "Clients",
+              [
+                "Expo Android app (expo-router)",
+                "Admin console (Vite + React)",
+                "Marketing site (static)"
+              ]
+            ],
+            [
+              "API",
+              [
+                "Express + TypeScript on Cloud Run",
+                "zod validation · per-audience DTOs",
+                "Activity state machine"
+              ]
+            ],
+            [
+              "Jobs",
+              [
+                "Cloud Scheduler → /internal/jobs",
+                "Leased, idempotent job runs"
+              ]
+            ],
+            [
+              "Data & services",
+              [
+                "Cloud SQL · PostgreSQL 16 + PostGIS",
+                "Private Cloud Storage bucket",
+                "Expo push · Sentry"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technology stack",
+      "body": [
+        {
+          "pairs": [
+            [
+              "Mobile",
+              "Expo, React Native, expo-router, TanStack Query"
+            ],
+            [
+              "API",
+              "Express, TypeScript, Prisma, zod, helmet"
+            ],
+            [
+              "Data",
+              "PostgreSQL 16 with PostGIS, GiST index on approximate location"
+            ],
+            [
+              "Infrastructure",
+              "Cloud Run, Cloud SQL, Cloud Storage, Cloud Scheduler, Firebase Hosting"
+            ],
+            [
+              "Admin & web",
+              "Vite and React console; Vite multi-page marketing site"
+            ],
+            [
+              "Design",
+              "Generated design-token package shared across apps"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Key product features",
+      "body": [
+        {
+          "status": [
+            [
+              "Activity discovery: For You, Nearby, Today, Weekend, map",
+              "live"
+            ],
+            [
+              "Host an Activity in three steps",
+              "live"
+            ],
+            [
+              "Join requests, waitlist and Crew chat",
+              "live"
+            ],
+            [
+              "Rotating check-in codes, offline-capable",
+              "live"
+            ],
+            [
+              "Reviews between people who checked in",
+              "live"
+            ],
+            [
+              "Moments, Buddies and Recognition",
+              "live"
+            ],
+            [
+              "Track and challenges",
+              "live"
+            ],
+            [
+              "iPhone app, after market validation on Android",
+              "planned"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Architectural decisions",
+      "body": [
+        {
+          "sub": "Two locations per Activity"
+        },
+        {
+          "p": "Each Activity stores an approximate area and an exact meeting point as separate PostGIS geography columns. Discovery queries only ever use the approximate one, through a GiST index, so the real address cannot leak through search."
+        },
+        {
+          "sub": "Every status change goes through one function"
+        },
+        {
+          "p": "A pure state-machine module decides which transitions are allowed, and every change writes a history row in the same transaction. Rule modules like this have no I/O and are unit-tested on their own."
+        },
+        {
+          "sub": "Responses are shaped per audience"
+        },
+        {
+          "p": "The API never returns raw database rows. Each audience, from a stranger in discovery to an administrator, gets its own response type, and request schemas list only fields a client is allowed to write."
+        },
+        {
+          "sub": "Production refuses unsafe config"
+        },
+        {
+          "p": "The API will not boot in production with in-memory rate limits, local media storage, in-process jobs, an empty CORS list or weak secrets. Migrations go through a script that protects the hand-made spatial index from Prisma's diff."
+        }
+      ]
+    },
+    {
+      "heading": "Testing & deployment",
+      "body": [
+        {
+          "p": "The API has 136 spec files covering the rule modules, migrations and routes. CI also fails on schema drift and on destructive migrations without an explicit note."
+        },
+        {
+          "p": "The API ships as a container to Cloud Run with Cloud SQL; the marketing site goes to Firebase Hosting; Android builds go through EAS to the Play Console. Deploys are deliberate, not automatic on merge."
+        }
+      ]
+    },
+    {
+      "heading": "Production launch",
+      "body": [
+        {
+          "p": "Happenous is live on Google Play for Android across twenty Indian cities. As with StayOnMap, I'll publish usage numbers when there are meaningful ones to report."
+        },
+        {
+          "img": "./assets/img/happenous/crew-walk.jpg",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "heading": "Lessons learned",
+      "body": [
+        {
+          "list": [
+            "Vocabulary is architecture. Agreeing on the words early kept the UI, the API and the database consistent.",
+            "Reward real-world action, not app engagement. Every mechanic is unlocked by turning up.",
+            "Make unsafe production states impossible to boot, rather than easy to notice."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Roadmap",
+      "body": [
+        {
+          "list": [
+            "Growing the first Crews in each launch city.",
+            "An iPhone app, once the product is validated with Android users."
+          ]
         },
         {
           "img": "./assets/img/happenous/banner.jpg",
@@ -205,5 +442,6 @@
         }
       ]
     }
-  ]
+  ],
+  "summary": "Happenous answers one question: what can I actually do today? Hosts post real Activities at real places and times, others ask to join the Crew, and check-in proves they turned up. Reviews, Moments and Recognition unlock only after that. I designed and engineered the Expo Android app, the TypeScript API on PostgreSQL and PostGIS, the moderation console and the marketing site, all running on Google Cloud."
 }

@@ -1,6 +1,10 @@
 {
+  "$comment": "All words and settings for the site. Edit here, then run python3 _build/build.py. See _build/README.md.",
   "name": "Sri Gokul Krishnan",
-  "role": "Product designer & frontend developer",
+  "role": "AI-Native Product Designer who builds",
+  "role_secondary": "Product design, development and AI integration · Founder of Cosmonus",
+  "location": "Chennai, India",
+  "reach": "Based in Chennai, India · Working with clients worldwide, subject to availability",
   "email": "hello@cosmonus.com",
   "phone": "+91 7358554791",
   "social": [
@@ -14,128 +18,936 @@
     ],
     [
       "X / Twitter",
-      "https://twitter.com/srigokulkrishn"
+      "https://x.com/srigokulkrishn"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/@srigokulkrishnan"
     ]
   ],
+  "settings": {
+    "availability": {
+      "enabled": true,
+      "text": "Available for product design, development and AI integration engagements.",
+      "cta": "Discuss your project"
+    },
+    "booking_url": "",
+    "booking_note": "Message me on WhatsApp to book a free discovery call. I'll reply with times that suit your timezone.",
+    "commercial": {
+      "publish_prices": false,
+      "publish_durations": false,
+      "currency": "USD",
+      "unpublished_label": "Fixed quote after a discovery call"
+    },
+    "analytics": {
+      "plausible_domain": "",
+      "$comment": "Analytics intentionally off (owner decision, 2026-11-29). Leave empty."
+    },
+    "booking_channel": "whatsapp"
+  },
   "hero": {
-    "kicker": "Product designer & frontend developer",
-    "title": "I design, build and bring digital products to life.",
-    "serif": "to life",
-    "lead": "I'm Sri Gokul Krishnan. I work directly with founders and businesses to turn ideas into clear interfaces, fast websites and working products, from the first sketch to the shipped app.",
-    "availability": "Available for select projects · Worldwide",
-    "proof": "I've also designed and built two products of my own, StayOnMap and Happenous. Both are live today."
-  },
-  "about": {
-    "intro": [
-      "I'm a product designer and frontend developer. I work on the whole arc of a digital product: understanding the business problem, designing how it should work, and building the interface people actually use.",
-      "Today I'm building Cosmonus and its products, StayOnMap and Happenous: two apps that start from the real world, a home on a map and a plan with people nearby. Before that I ran AstusX, a design studio for startups, and worked on brand, web and product design for clients in India and the UK.",
-      "Beyond design, I find life's richness in diverse experiences. Video games offer an escape into fantastical worlds, the vibrant flavours of street food are a constant delight, novels pull me in, and exploring on my Himalayan motorcycle is pure adrenaline."
+    "eyebrow": "Product designer who builds · Chennai, India",
+    "title": "I design, engineer and ship digital products.",
+    "lead": "I'm a product designer who also builds. I help founders and businesses turn complex ideas into clear, usable products, from research and UX to the interface, the design system and the shipped app.",
+    "statement": "From idea to architecture. From design to production.",
+    "outcomes_title": "What you get when we work together",
+    "outcomes": [
+      [
+        "Clarity before you spend",
+        "Scope, milestones and a fixed price, agreed up front.",
+        "plan"
+      ],
+      [
+        "A product people can use",
+        "Designed, built and tested. Not a mock-up.",
+        "screen"
+      ],
+      [
+        "Shipped to production",
+        "Deployed to your cloud and monitored.",
+        "cloud"
+      ],
+      [
+        "Everything is yours",
+        "Code, designs and docs, handed over to you.",
+        "key"
+      ]
     ],
-    "photo": "./assets/img/gokul.jpg"
+    "deliverables": [
+      "Product brief",
+      "UX & UI",
+      "App",
+      "API & data",
+      "Cloud",
+      "Handover"
+    ],
+    "mosaic": [
+      [
+        "./assets/img/stayonmap/primary.jpg",
+        "StayOnMap",
+        "Brand & product",
+        "/stayonmap.html"
+      ],
+      [
+        "./assets/img/fluid/poster 6.png",
+        "Fluid.Work",
+        "Brand & web",
+        "/fluidwork.html"
+      ],
+      [
+        "./assets/img/banner11.png",
+        "Closet",
+        "Mobile UX",
+        "/closet.html"
+      ],
+      [
+        "./assets/img/Test Task.png",
+        "Traffic Monitoring",
+        "Dashboard UI",
+        "/traffic-monitoring.html"
+      ]
+    ]
   },
+  "profile": [
+    [
+      "Role",
+      "Product designer who builds"
+    ],
+    [
+      "Experience",
+      "9+ years, since 2017"
+    ],
+    [
+      "Location",
+      "Chennai, India · remote worldwide"
+    ],
+    [
+      "Company",
+      "Cosmonus Private Limited"
+    ],
+    [
+      "Focus",
+      "Product design · Development · AI"
+    ],
+    [
+      "Platforms",
+      "Web · Android · Cloud"
+    ],
+    [
+      "Stack",
+      "React · Expo · Node.js · PostgreSQL · GCP"
+    ],
+    [
+      "Approach",
+      "AI-native, human-accountable"
+    ],
+    [
+      "Delivery",
+      "Concept to production"
+    ]
+  ],
+  "proof": [
+    [
+      "9+",
+      "years in design",
+      "Across brand, UX and product design, from freelance work in 2017 to founding Cosmonus in 2026, and engineering since."
+    ],
+    [
+      "2",
+      "products designed & shipped",
+      "StayOnMap (web and Android) and Happenous (Android, on Google Play): research, brand, UI, design system and code."
+    ],
+    [
+      "1,370",
+      "commits since May 2026",
+      "Across the StayOnMap and Happenous repositories: apps, APIs, data models, tests and deployment scripts."
+    ],
+    [
+      "7 · 20",
+      "states · cities",
+      "StayOnMap is live across seven Indian states. Happenous launched in twenty Indian cities."
+    ]
+  ],
+  "philosophy": "Great products are not built by treating design and engineering as separate disciplines. They are built by understanding how business objectives, human behaviour, technology and execution work together.",
+  "ai_stance": [
+    "I use AI throughout the lifecycle: Claude Code and agentic workflows for implementation, review and documentation, and LLMs as features where they earn their place.",
+    "AI speeds up execution. It does not own decisions. Product choices, architecture, code review, testing and what goes to production remain my responsibility, and every AI feature I ship has a defined failure mode and a way to switch it off."
+  ],
   "services": [
     {
-      "name": "Product Design & UI/UX",
+      "slug": "discovery",
+      "name": "Product Discovery & Strategy",
+      "short": "Discovery & Strategy",
+      "for": "Founders who have an idea but need clarity before investing in development.",
+      "problem": "Building too early is the most expensive way to learn. Without clear requirements, priorities and a technical direction, budgets go into features nobody needed and architecture that has to be redone.",
+      "deliverables": [
+        "Problem definition",
+        "Product requirements",
+        "User journey mapping",
+        "Competitive analysis",
+        "MVP feature prioritisation",
+        "Technical feasibility assessment",
+        "Architecture direction",
+        "Development roadmap"
+      ],
+      "receive": "A written product brief, a prioritised MVP scope, an architecture direction and a phased roadmap you can build from, with me or with any team.",
+      "duration": "1–2 weeks",
+      "price": "From $750",
+      "model": "Fixed scope",
+      "proof": [
+        "stayonmap",
+        "happenous"
+      ],
+      "seo": "Product discovery and MVP strategy consulting for founders: requirements, prioritisation, feasibility and a development roadmap.",
+      "phases": [
+        [
+          "Understand",
+          "Interviews with you, a review of what exists, and a look at the market and competitors.",
+          "Problem statement and success criteria"
+        ],
+        [
+          "Shape",
+          "User journeys, the feature list, and a ruthless cut down to the first version worth building.",
+          "Prioritised MVP scope"
+        ],
+        [
+          "Check feasibility",
+          "Technical options, risks, integrations and rough architecture for the scope we kept.",
+          "Architecture direction"
+        ],
+        [
+          "Plan",
+          "A phased roadmap with what to build first, what to defer, and what it needs.",
+          "Development roadmap"
+        ]
+      ],
+      "handover": [
+        "Product brief (PDF and editable doc)",
+        "User journey maps",
+        "Prioritised feature list",
+        "Architecture direction notes",
+        "Phased roadmap",
+        "Walkthrough call"
+      ],
+      "excluded": [
+        "Visual design or high-fidelity screens",
+        "Writing production code",
+        "Market research with paid panels"
+      ]
+    },
+    {
       "slug": "product-design",
-      "for": "SaaS founders and product teams with a web or mobile app that is hard to use, or not designed yet.",
-      "problem": "People sign up and get lost. Features exist but nobody finds them. Each new screen looks a little different from the last.",
-      "includes": [
-        "UX research and user flows",
-        "Wireframes and clickable prototypes",
-        "Dashboards, web apps and mobile apps",
-        "Design systems: tokens, components and rules"
+      "name": "Product Design & Design Systems",
+      "short": "Product Design",
+      "for": "Startups and established businesses that need a usable, consistent and scalable product experience.",
+      "problem": "People sign up and get lost. Features exist but nobody finds them. Every new screen looks a little different from the last, and developers guess at the details.",
+      "deliverables": [
+        "UX architecture",
+        "User flows",
+        "Wireframes",
+        "High-fidelity interfaces",
+        "Interactive prototypes",
+        "Design systems",
+        "Responsive design",
+        "Developer handoff"
       ],
-      "receive": "Organised Figma files, a clickable prototype and a design system your developers can build from.",
-      "proof": "StayOnMap, Happenous, Travelmate"
+      "receive": "Organised design files, a clickable prototype and a token-based design system that developers can implement without guessing.",
+      "duration": "2–4 weeks",
+      "price": "From $1,500",
+      "model": "Fixed scope",
+      "proof": [
+        "stayonmap",
+        "happenous",
+        "travelmate"
+      ],
+      "seo": "Product design, UX/UI and design systems for web and mobile apps, designed by someone who also builds them.",
+      "phases": [
+        [
+          "Map",
+          "Flows, information architecture and the screens the product actually needs.",
+          "User flows and IA"
+        ],
+        [
+          "Sketch",
+          "Wireframes for the core flows, reviewed with you before any visual work.",
+          "Wireframes"
+        ],
+        [
+          "Design",
+          "High-fidelity screens for mobile and desktop, built from a token-based system.",
+          "UI and design system"
+        ],
+        [
+          "Prove",
+          "A clickable prototype, a usability pass, and developer-ready handoff.",
+          "Prototype and handoff"
+        ]
+      ],
+      "handover": [
+        "Organised Figma file",
+        "Design system: tokens, components, usage rules",
+        "Clickable prototype",
+        "Responsive layouts",
+        "Developer handoff notes",
+        "Walkthrough call"
+      ],
+      "excluded": [
+        "Front-end or back-end implementation",
+        "Brand identity work, unless added to scope",
+        "Copywriting beyond interface text"
+      ]
     },
     {
-      "name": "Website Design & Development",
-      "slug": "websites",
-      "for": "Startups and businesses whose website doesn't yet explain what they do, or doesn't bring in enquiries.",
-      "problem": "Visitors leave without understanding the offer. The site is slow, hard to update, or looks unlike the company it represents.",
-      "includes": [
-        "Page structure and messaging",
-        "Visual design for desktop, tablet and mobile",
-        "Development in React, Next.js or plain HTML/CSS",
-        "SEO basics, analytics and performance"
-      ],
-      "receive": "A live, fast, responsive website you own, with the source code and a walkthrough of how to update it.",
-      "proof": "Fluid.Work, Game On, Cosmonus"
-    },
-    {
-      "name": "MVP Design & Development",
       "slug": "mvp",
-      "for": "Founders with a product idea who need a first working version in front of real users.",
-      "problem": "The idea is clear in your head but not yet on a screen, and you need something real to put in front of users.",
-      "includes": [
-        "Product discovery and MVP scoping",
-        "Product design for the core flows",
-        "Frontend development, AI-assisted where it speeds things up",
-        "Backend and API integrations where the project needs them"
+      "name": "MVP & Product Engineering",
+      "short": "MVP Engineering",
+      "for": "Founders who need to move from an idea to a working product in front of real users.",
+      "problem": "The idea is clear but nothing exists yet. Hiring a full team is slow and expensive, and handing a spec to an agency loses the product thinking between design and code.",
+      "deliverables": [
+        "Product discovery",
+        "UX/UI design",
+        "Application development",
+        "Backend APIs",
+        "Database implementation",
+        "Authentication",
+        "Essential integrations",
+        "Cloud deployment",
+        "Testing",
+        "Technical documentation"
       ],
-      "receive": "A working first version of your product, plus the designs and code to keep building on.",
-      "proof": "StayOnMap and Happenous, which I designed and built myself"
+      "receive": "A deployed first version on one primary platform (web or Android) with its API, database, authentication and admin basics, plus the code in your repository and documentation to keep building.",
+      "scope_note": "Every MVP is scoped in writing before work starts: which platforms, which flows, which integrations, and what is explicitly out of scope.",
+      "duration": "4–10 weeks",
+      "price": "From $5,000",
+      "model": "Fixed scope, milestones",
+      "proof": [
+        "stayonmap",
+        "happenous"
+      ],
+      "seo": "MVP development consultant: product design, React or Expo app, Node.js API, PostgreSQL and cloud deployment, delivered end to end.",
+      "phases": [
+        [
+          "Scope",
+          "Discovery, the written plan and a fixed scope for the first version.",
+          "Signed-off scope"
+        ],
+        [
+          "Design",
+          "Core flows and screens, built on a small design system.",
+          "Clickable prototype"
+        ],
+        [
+          "Build",
+          "Application, API, database and authentication, shipped to a staging build you can try every week.",
+          "Weekly staging builds"
+        ],
+        [
+          "Launch",
+          "Testing, cloud deployment, monitoring and a handover walkthrough.",
+          "Production release"
+        ]
+      ],
+      "handover": [
+        "Source code in your repository",
+        "Deployed app on your cloud account",
+        "Database schema and migrations",
+        "Admin basics",
+        "Technical documentation",
+        "Handover walkthrough"
+      ],
+      "excluded": [
+        "A second platform, unless scoped (e.g. web and Android)",
+        "Ongoing feature work after launch (see Fractional)",
+        "App store marketing assets"
+      ]
     },
     {
-      "name": "Branding & Creative",
-      "slug": "branding",
-      "for": "New companies and companies that have outgrown their first logo.",
-      "problem": "The brand feels like a placeholder, or every page and post looks like it came from a different company.",
-      "includes": [
-        "Logo and brand identity",
-        "Colour, type and visual systems",
-        "Marketing assets and social templates",
-        "Marketing websites in the new identity"
+      "slug": "web-mobile",
+      "name": "Web & Mobile Application Development",
+      "short": "Web & Mobile",
+      "for": "Businesses that need a custom application, or improvements to a platform they already run.",
+      "problem": "Off-the-shelf tools no longer fit how the business works, or an existing app is slow, fragile and hard to change.",
+      "deliverables": [
+        "Web application",
+        "Android app (iOS where the project supports it)",
+        "Backend development",
+        "API integrations",
+        "Real-time features",
+        "Admin dashboards",
+        "Cloud deployment",
+        "Application optimisation"
       ],
-      "receive": "A brand kit with logo files, colours, type and usage rules, plus the assets to launch with.",
-      "proof": "Fluid.Work, AstusX, Cosmonus"
+      "receive": "Production code in your repository, deployed to your cloud account, with a handover walkthrough and documentation.",
+      "duration": "4–12 weeks",
+      "price": "From $4,000",
+      "model": "Fixed scope or milestones",
+      "proof": [
+        "stayonmap",
+        "happenous"
+      ],
+      "seo": "React, React Native and Node.js consultant for custom web and mobile applications, real-time features and admin dashboards.",
+      "phases": [
+        [
+          "Assess",
+          "Requirements, the current system if there is one, and a written plan with milestones.",
+          "Plan and milestones"
+        ],
+        [
+          "Design",
+          "Flows and screens for the features in scope, consistent with your product.",
+          "Approved designs"
+        ],
+        [
+          "Build",
+          "Front end, back end, integrations and admin tools, delivered milestone by milestone.",
+          "Weekly staging builds"
+        ],
+        [
+          "Release",
+          "Testing, deployment to your cloud, performance checks and handover.",
+          "Production release"
+        ]
+      ],
+      "handover": [
+        "Production code in your repository",
+        "Deployment on your cloud account",
+        "API documentation",
+        "Admin dashboard where scoped",
+        "Release checklist",
+        "Handover walkthrough"
+      ],
+      "excluded": [
+        "Hosting and third-party fees (billed to you directly)",
+        "Features outside the written milestones",
+        "24/7 support"
+      ]
+    },
+    {
+      "slug": "ai-automation",
+      "name": "AI Integration & Workflow Automation",
+      "short": "AI & Automation",
+      "for": "Businesses that want AI in practical operational processes, not as a demo.",
+      "problem": "Teams lose hours to repetitive reading, sorting and data entry. AI could help, but nobody has worked out where it is safe to use, what it costs, or what happens when it is wrong.",
+      "deliverables": [
+        "Workflow discovery",
+        "AI opportunity assessment",
+        "LLM integration",
+        "AI-powered product features",
+        "Agentic workflow development",
+        "Knowledge retrieval",
+        "Internal automation tools",
+        "Human approval steps",
+        "Evaluation and monitoring plan"
+      ],
+      "receive": "A working integration with validation around the model output, a human approval step where it matters, a switch to turn it off, and a plan for measuring whether it works.",
+      "duration": "2–6 weeks",
+      "price": "From $2,000",
+      "model": "Fixed scope",
+      "proof": [
+        "stayonmap"
+      ],
+      "seo": "AI integration and workflow automation consultant in India: LLM features, agentic workflows and human-in-the-loop automation.",
+      "phases": [
+        [
+          "Map the workflow",
+          "Sit with the process, find where time is lost, and decide where AI is safe to use.",
+          "Opportunity assessment"
+        ],
+        [
+          "Prototype",
+          "A working version on real examples, with the failure cases written down.",
+          "Tested prototype"
+        ],
+        [
+          "Integrate",
+          "Model output validated by your system, a human approval step where it matters, and a switch to turn it off.",
+          "Production integration"
+        ],
+        [
+          "Measure",
+          "An evaluation set and monitoring, so you know whether it keeps working.",
+          "Evaluation and monitoring plan"
+        ]
+      ],
+      "handover": [
+        "Integration code in your repository",
+        "Prompt and schema definitions",
+        "Evaluation examples",
+        "Kill switch and fallback path",
+        "Monitoring plan",
+        "Walkthrough call"
+      ],
+      "excluded": [
+        "Training custom models",
+        "Model provider fees (billed to you directly)",
+        "Fully autonomous actions without a review step"
+      ]
+    },
+    {
+      "slug": "audit",
+      "name": "Product & Architecture Audit",
+      "short": "Audit",
+      "for": "Businesses with an existing product that need an independent, honest assessment.",
+      "problem": "The product works, mostly, but changes are slow, bugs keep returning and nobody can say with confidence what to fix first.",
+      "deliverables": [
+        "UX audit",
+        "Architecture review",
+        "Codebase assessment",
+        "Performance assessment",
+        "Technical debt identification",
+        "Scalability considerations",
+        "Security risk observations",
+        "Prioritised recommendations"
+      ],
+      "receive": "A written report with findings ranked by impact and effort, and a walkthrough call. Security notes are observations from a code and architecture review, not a penetration test or a certification.",
+      "duration": "1–2 weeks",
+      "price": "From $1,000",
+      "model": "Fixed scope",
+      "proof": [
+        "stayonmap",
+        "happenous"
+      ],
+      "seo": "Independent product, UX and architecture audit for web and mobile apps: codebase review, technical debt and prioritised fixes.",
+      "phases": [
+        [
+          "Access",
+          "Read access to code, infrastructure and analytics, plus a call on known problems.",
+          "Audit plan"
+        ],
+        [
+          "Review",
+          "UX, architecture, codebase, performance and technical debt, reviewed against how the product is used.",
+          "Findings log"
+        ],
+        [
+          "Prioritise",
+          "Every finding ranked by impact and effort, with a concrete fix for each.",
+          "Prioritised recommendations"
+        ],
+        [
+          "Walk through",
+          "A call with you and your team to go through the report and agree next steps.",
+          "Report and walkthrough"
+        ]
+      ],
+      "handover": [
+        "Written audit report",
+        "Ranked findings with fixes",
+        "Architecture notes and diagrams",
+        "Security risk observations",
+        "Walkthrough call"
+      ],
+      "excluded": [
+        "Penetration testing or security certification",
+        "Implementing the fixes (can be scoped separately)",
+        "Compliance sign-off"
+      ]
+    },
+    {
+      "slug": "fractional",
+      "name": "Fractional Product Engineering",
+      "short": "Fractional",
+      "for": "Startups that need ongoing product and engineering leadership before hiring a full internal team.",
+      "problem": "Decisions about architecture, priorities and releases pile up with nobody senior to make them, and a full-time hire is months away.",
+      "deliverables": [
+        "Product strategy",
+        "Architecture decisions",
+        "Technical roadmap",
+        "Feature prioritisation",
+        "Design oversight",
+        "Hands-on development",
+        "AI adoption",
+        "Engineering guidance",
+        "Release planning"
+      ],
+      "receive": "A monthly retainer with the capacity, responsibilities, deliverables and boundaries written down before it starts, and reviewed each month.",
+      "duration": "Monthly, ongoing",
+      "price": "From $3,000 / month",
+      "model": "Monthly retainer",
+      "proof": [
+        "stayonmap",
+        "happenous",
+        "cosmonus"
+      ],
+      "seo": "Fractional product engineer and technical partner for startups: architecture, roadmap, design oversight and hands-on development.",
+      "phases": [
+        [
+          "Agree",
+          "Capacity, responsibilities, deliverables and boundaries, written down before the first month.",
+          "Retainer agreement"
+        ],
+        [
+          "Orient",
+          "Read the codebase, the roadmap and the team's current work.",
+          "Initial findings"
+        ],
+        [
+          "Run",
+          "Architecture decisions, prioritisation, reviews and hands-on development within the agreed capacity.",
+          "Monthly deliverables"
+        ],
+        [
+          "Review",
+          "A monthly review of what shipped, what's next, and whether the arrangement still fits.",
+          "Monthly report"
+        ]
+      ],
+      "handover": [
+        "Architecture decision records",
+        "Technical roadmap",
+        "Code and design reviews",
+        "Release plans",
+        "Monthly summary"
+      ],
+      "excluded": [
+        "Unlimited availability",
+        "Line management or hiring decisions",
+        "Work beyond the agreed monthly capacity"
+      ]
     }
   ],
-  "process": [
+  "layers": [
     [
-      "Talk",
-      "Message me on WhatsApp or send the project form. We talk through what you're building, who it's for and when it needs to be live."
+      "Product",
+      "Strategy, discovery, validation and roadmaps.",
+      [
+        "Problem framing",
+        "MVP scoping",
+        "Roadmaps",
+        "Success criteria"
+      ],
+      "Six property types, each asked only the questions that fit it, scoped before any code."
     ],
     [
-      "Plan",
-      "I write a short plan: what's included, the steps, the timeline and the price. Work starts only once you've agreed to it."
+      "Experience",
+      "UX, UI, design systems and interaction design.",
+      [
+        "Figma",
+        "Design tokens",
+        "Prototyping",
+        "WCAG 2.2 AA"
+      ],
+      "One design language, rendered by Tailwind on the web and a theme module on Android."
     ],
     [
-      "Design & build",
-      "You see progress at every step and give feedback along the way, so there are no surprises at the end."
+      "Application",
+      "Web, mobile, APIs and real-time functionality.",
+      [
+        "React + Vite",
+        "Expo / React Native",
+        "Node.js + Express",
+        "Socket.IO"
+      ],
+      "A React web app and an Expo Android app on one Express API, with Socket.IO chat."
     ],
     [
-      "Launch & hand over",
-      "You get the files, the code and a walkthrough. I'm still a message away for fixes and whatever comes next."
+      "Intelligence",
+      "AI integration, agentic workflows, automation and spatial intelligence.",
+      [
+        "Claude API",
+        "Structured LLM output",
+        "Geospatial data",
+        "OpenStreetMap"
+      ],
+      "Neighbourhood facts per ~153 m cell, each labelled measured, derived or estimated."
+    ],
+    [
+      "Infrastructure",
+      "Databases, cloud environments, caching, deployment and monitoring.",
+      [
+        "PostgreSQL + PostGIS",
+        "Redis",
+        "Google Cloud",
+        "CI/CD · Sentry"
+      ],
+      "One hardened Google Cloud VM, Redis for caching and rate limits, deploy on merge."
+    ]
+  ],
+  "stack": [
+    [
+      "Frontend",
+      "React, Vite, Tailwind CSS, Zustand, TanStack Query",
+      "StayOnMap's web app and both admin consoles. Zustand for small client state such as host mode, Query for server state and caching."
+    ],
+    [
+      "Mobile",
+      "Expo, React Native, expo-router",
+      "The StayOnMap and Happenous Android apps, built with EAS and shipped through the Play Console."
+    ],
+    [
+      "Backend",
+      "Node.js, Express, TypeScript, Prisma, zod, Socket.IO",
+      "REST APIs for both products. zod validates every request body; Socket.IO carries chat and notifications on StayOnMap."
+    ],
+    [
+      "Data",
+      "PostgreSQL, PostGIS, Redis, Supabase Storage",
+      "PostGIS geography columns and a GiST index for Happenous discovery; bounding-box queries on StayOnMap; Redis for caching, rate limits and the socket adapter."
+    ],
+    [
+      "Infrastructure",
+      "Google Cloud (Compute Engine, Cloud Run, Cloud SQL, Cloud Storage, Cloud Scheduler), GitHub Actions, Sentry",
+      "StayOnMap runs on one hardened VM with deploy-on-merge; Happenous runs its API on Cloud Run with Cloud SQL and scheduled jobs."
+    ],
+    [
+      "Spatial",
+      "Google Maps, react-native-maps, OpenStreetMap data, geohash cells",
+      "Map-first discovery, client-side clustering, and a neighbourhood intelligence layer that labels every fact as measured, derived or estimated."
+    ],
+    [
+      "AI-native engineering",
+      "Claude Code, Claude API, agentic workflows, prompt design",
+      "Both products are built with Claude Code and project-level agent instructions. Claude models handle listing risk scoring and message extraction behind validation and a kill switch."
+    ],
+    [
+      "Design",
+      "Figma, design tokens, prototyping, brand identity",
+      "Every product here started as a design system before it became code."
     ]
   ],
   "experience": [
+    {
+      "org": "Cosmonus Private Limited",
+      "role": "Founder",
+      "when": "Jul 2026 – present",
+      "where": "Chennai",
+      "text": "Incorporated on 11 July 2026 as the company behind StayOnMap, Happenous and future products that start from the physical world. I own product, design, engineering and operations.",
+      "points": [
+        "Bootstrapped, with no external funding.",
+        "Built the company brand and its Next.js website in-house."
+      ],
+      "link": "/cosmonus.html"
+    },
+    {
+      "org": "StayOnMap & Happenous",
+      "role": "Founder, product design & engineering",
+      "when": "May 2026 – present",
+      "where": "Chennai",
+      "text": "Designed and engineered two products end to end: research, design systems, web and Android apps, APIs, data models, admin consoles, cloud infrastructure and releases.",
+      "points": [
+        "StayOnMap: web and Android, live across seven Indian states.",
+        "Happenous: Android app live on Google Play in twenty Indian cities.",
+        "1,370 commits across both repositories since May 2026."
+      ],
+      "link": "/stayonmap.html"
+    },
+    {
+      "org": "Ramel",
+      "role": "Senior UI/UX Designer",
+      "when": "Jun 2025 – May 2026",
+      "where": "",
+      "text": "Designed government applications for the Malaysian government: UI mockups and interactive prototypes.",
+      "points": [],
+      "link": ""
+    },
+    {
+      "org": "Kripya Solution Pvt Ltd",
+      "role": "UI/UX Designer",
+      "when": "Sep 2022 – Apr 2024",
+      "where": "Chennai",
+      "text": "Designed user flows, wireframes and high-fidelity screens for IoT productivity-monitoring tools with cross-functional teams.",
+      "points": [
+        "Designed and documented a design system for the web and mobile applications.",
+        "Mentored junior designers; the team recorded a 15% reduction in design iteration cycles."
+      ],
+      "link": ""
+    },
+    {
+      "org": "Doodle Blue Innovations",
+      "role": "UI/UX Designer",
+      "when": "Aug – Sep 2022",
+      "where": "Chennai",
+      "text": "Supported founders with user research, wireframes and prototypes for web and mobile projects, and contributed to style guides.",
+      "points": [],
+      "link": ""
+    },
+    {
+      "org": "AstusX LLP",
+      "role": "Founder & product designer",
+      "when": "Mar 2021 – Jul 2022",
+      "where": "Chennai",
+      "text": "Founded a design studio for startups: websites, brand identities, guidelines and marketing assets, delivered within agreed budgets and timelines.",
+      "points": [],
+      "link": "/astusx.html"
+    },
+    {
+      "org": "Freelance & contract",
+      "role": "Brand, web and product designer",
+      "when": "Apr 2017 – Mar 2021",
+      "where": "Remote",
+      "text": "Brand identity, websites and product design for clients in India and the UK, including Fluid.work (UK), Thirus, Flawlex, Stopnosms and Game On, plus a two-month rebrand project with Bitfumes.",
+      "points": [],
+      "link": "/fluidwork.html"
+    }
+  ],
+  "education": [
+    "Bachelor of Computer Science",
+    "Loyola Institute of Technology",
+    "2013 – 2017"
+  ],
+  "design_to_engineering": [
     [
-      "Cosmonus",
-      "Building the company, its brand and website, and its products StayOnMap and Happenous.",
-      "https://www.cosmonus.com"
+      "Design systems became code",
+      "Years of building token-based design systems is why StayOnMap and Happenous each have one design language rendered by both the web and the Android app."
     ],
     [
-      "AstusX",
-      "Founded a design studio for startups: brand identity, marketing assets and websites.",
-      "./astusx.html"
+      "Research shapes the data model",
+      "Happenous' vocabulary (Activity, Crew, Check-in) is used the same way in the UI, the API and the database, because the words decide the behaviour."
     ],
     [
-      "Bitfumes",
-      "Designer on brand and visual work, including a rebranding project.",
-      ""
-    ],
-    [
-      "Freelance",
-      "Brand, web and product design for Fluid.work (UK), Thirus, Flawlex, Stopnosms, Game On and others.",
-      ""
+      "Trust is an interface problem",
+      "A trust score is only useful if it shows its reasons. That rule shaped StayOnMap's scoring service as much as its screens."
     ]
   ],
-  "clients": [
+  "method": [
     [
-      "The Desiggn",
-      "./assets/img/brands/c1.png"
+      "Discover",
+      "Understand the problem, the business and the user.",
+      "Conversations with you and, where possible, your users. We agree on what success looks like.",
+      [
+        "Problem statement",
+        "User and market notes",
+        "Success criteria"
+      ]
     ],
+    [
+      "Define",
+      "Establish requirements, scope and success criteria.",
+      "A written plan with what is in, what is out, the milestones and the price. Nothing starts until you agree to it.",
+      [
+        "Scope document",
+        "Milestones",
+        "Fixed quote"
+      ]
+    ],
+    [
+      "Design",
+      "Create the experience, the system and the visual direction.",
+      "Flows and screens you can click through before code is written, plus the design system they are built from.",
+      [
+        "User flows",
+        "Prototype",
+        "Design system"
+      ]
+    ],
+    [
+      "Engineer",
+      "Build the application, backend and infrastructure.",
+      "Weekly progress you can try on a staging build. Code goes into your repository from day one.",
+      [
+        "Application code",
+        "API and database",
+        "Staging environment"
+      ]
+    ],
+    [
+      "Validate",
+      "Test functionality, usability and production readiness.",
+      "Automated tests on the risky parts, a usability pass, and a release checklist we go through together.",
+      [
+        "Test suite",
+        "Release checklist",
+        "Fix list"
+      ]
+    ],
+    [
+      "Ship & Iterate",
+      "Deploy, measure and improve.",
+      "Production deployment, monitoring and a handover walkthrough. Then we decide together what to improve next.",
+      [
+        "Production release",
+        "Monitoring",
+        "Handover docs"
+      ]
+    ]
+  ],
+  "enquiry": {
+    "project_types": [
+      "New product or MVP",
+      "Improve an existing product",
+      "AI integration or automation",
+      "Design only",
+      "Audit or second opinion",
+      "Ongoing / fractional support",
+      "Discovery call",
+      "Not sure yet"
+    ],
+    "stages": [
+      "Idea",
+      "Validated idea or research",
+      "Designs ready",
+      "In development",
+      "Live product",
+      "Live and scaling"
+    ],
+    "budgets": [
+      "Under $1,000",
+      "$1,000–$3,000",
+      "$3,000–$5,000",
+      "$5,000–$10,000",
+      "$10,000–$25,000",
+      "$25,000+",
+      "Not decided yet"
+    ],
+    "timelines": [
+      "As soon as possible",
+      "Within a month",
+      "In 1–3 months",
+      "Just exploring"
+    ]
+  },
+  "writing": {
+    "categories": [
+      "Product Engineering",
+      "AI-Native Development",
+      "Agentic Engineering",
+      "Product Design",
+      "System Architecture",
+      "Spatial Intelligence",
+      "Building in Public",
+      "Entrepreneurship"
+    ],
+    "planned": [
+      [
+        "Building location-aware applications with PostgreSQL and PostGIS",
+        "System Architecture"
+      ],
+      [
+        "From product designer to full-stack product engineer",
+        "Building in Public"
+      ],
+      [
+        "What it takes to move an AI-built prototype into production",
+        "AI-Native Development"
+      ],
+      [
+        "How I approach agentic engineering",
+        "Agentic Engineering"
+      ],
+      [
+        "Why design and engineering should not be separate silos",
+        "Product Engineering"
+      ],
+      [
+        "Building a technology company without external funding",
+        "Entrepreneurship"
+      ]
+    ]
+  },
+  "about": {
+    "intro": [
+      "I'm Sri Gokul Krishnan, a product designer who also builds, based in Chennai. I work across the whole arc of a digital product: understanding the business problem, researching the people it's for, designing how it should work and look, and then building and shipping it.",
+      "I started in brand and web design in 2017 and ran AstusX, a design studio for startups. Since then I've designed product interfaces and design systems, including IoT monitoring tools at Kripya Solution, and worked as a senior UI/UX designer at Ramel from June 2025 to May 2026. I studied computer science, and over time the gap between designing a product and building it stopped making sense to me.",
+      "In 2026 I designed and engineered StayOnMap and Happenous end to end, and founded Cosmonus Private Limited to build products like them. Today I split my time between Cosmonus and a small number of client engagements where I can own the problem from idea to production.",
+      "Outside work: video games, street food, novels, and long rides on my Himalayan."
+    ],
+    "photo": "./assets/img/gokul.jpg",
+    "short": [
+      "I'm a product designer based in Chennai. I started in brand and web design in 2017, then spent years designing product interfaces and design systems, at Kripya Solution and most recently as a senior UI/UX designer at Ramel.",
+      "Along the way I learned to build what I design. In 2026 I designed and engineered StayOnMap and Happenous end to end, and founded Cosmonus Private Limited. That's what I bring to clients: design decisions that hold up once they become code."
+    ]
+  },
+  "clients": [
     [
       "Game On",
       "./assets/img/brands/c2.png"
@@ -159,14 +971,6 @@
     [
       "Midgard",
       "./assets/img/brands/c7.png"
-    ]
-  ],
-  "experiments": [
-    [
-      "The Desiggn",
-      "Modern web design for everyone, in minutes, not hours.",
-      "",
-      "./assets/img/designstud.png"
     ]
   ],
   "testimonials": [
@@ -217,27 +1021,43 @@
     {
       "slug": "stayonmap",
       "title": "StayOnMap",
-      "kind": "My product · design & build",
+      "kind": "My product · web & Android",
       "tags": [
         "Product",
         "Web",
         "Mobile"
       ],
-      "summary": "A broker-free rental map for India. Discover homes on the map, see why you can trust them, contact owners directly.",
+      "summary": "A map-first, broker-free rental platform for India, with a neighbourhood intelligence layer, trust scoring and real-time chat.",
       "card": "./assets/img/stayonmap/card-map.jpg",
-      "group": "products"
+      "group": "products",
+      "engineering": [
+        "React + Vite",
+        "Expo",
+        "Express + Prisma",
+        "PostgreSQL",
+        "Socket.IO",
+        "Redis",
+        "GCP"
+      ]
     },
     {
       "slug": "happenous",
       "title": "Happenous",
-      "kind": "My product · design & build",
+      "kind": "My product · Android",
       "tags": [
         "Product",
         "Mobile"
       ],
-      "summary": "An activity-first social app for meeting people in real life: find an Activity, join the Crew, show up.",
+      "summary": "An activity-first social app for meeting people in real life, with PostGIS discovery, check-in codes and an audited state machine.",
       "card": "./assets/img/happenous/card-activities.jpg",
-      "group": "products"
+      "group": "products",
+      "engineering": [
+        "Expo",
+        "TypeScript API",
+        "PostGIS",
+        "Cloud Run",
+        "Cloud SQL"
+      ]
     },
     {
       "slug": "fluidwork",
@@ -334,26 +1154,12 @@
       "group": "exercise"
     }
   ],
-  "stack": [
-    [
-      "Design",
-      "Figma, design systems, prototyping, brand identity"
-    ],
-    [
-      "Frontend",
-      "React, Next.js, TypeScript, Tailwind CSS, HTML and CSS"
-    ],
-    [
-      "Mobile",
-      "React Native and Expo"
-    ],
-    [
-      "Backend & data",
-      "Node.js, Express, PostgreSQL, Prisma, REST APIs"
-    ],
-    [
-      "Motion",
-      "Remotion, CSS and JavaScript animation"
-    ]
-  ]
+  "videos": {
+    "$comment": "Add an episode: {\"title\", \"date\": \"YYYY-MM-DD\", \"youtube\": \"VIDEO_ID\", \"summary\", \"duration\": \"12:34\"}. A self-hosted file uses \"src\" (and optional \"poster\") instead of \"youtube\". Set channel_url once the channel exists.",
+    "title": "Building my startups",
+    "intro": "A video series on designing and building StayOnMap, Happenous and Cosmonus: the decisions, the trade-offs and what actually shipped.",
+    "channel_url": "https://www.youtube.com/@srigokulkrishnan",
+    "items": []
+  },
+  "experiments": []
 }

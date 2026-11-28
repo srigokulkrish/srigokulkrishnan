@@ -1,0 +1,163 @@
+# Sri Gokul Krishnan
+
+> Sri Gokul Krishnan is an AI-native product designer who builds based in Chennai, India, and the founder of Cosmonus Private Limited. Sri Gokul Krishnan works with founders and businesses worldwide to design, engineer and ship web and mobile products, from product discovery to production deployment.
+
+- Design practice: 9+ years across brand, UX, product and design-system work (since 2017), plus end-to-end engineering of two shipped products (2026).
+- Products designed, built and shipped end to end: StayOnMap (web and Android, live in seven Indian states) and Happenous (Android, live on Google Play in twenty Indian cities).
+- Stack in production: React, Vite, Expo / React Native, Node.js, Express, TypeScript, Prisma, PostgreSQL, PostGIS, Redis, Socket.IO, Google Cloud.
+- Works AI-natively (Claude Code, agentic workflows, LLM integrations) while keeping architecture, review, testing and releases human-owned.
+- Engagements start with a discovery call and a written plan with a fixed price. Clients own all code and designs.
+- Contact: hello@cosmonus.com · https://www.srigokulkrishnan.com/contact
+- Profiles: LinkedIn: https://www.linkedin.com/in/sri-gokul-krishnan-/ · Instagram: https://www.instagram.com/srigokulkrishnan/ · X / Twitter: https://x.com/srigokulkrishn · YouTube: https://www.youtube.com/@srigokulkrishnan
+
+## Services in detail
+
+### Product Discovery & Strategy
+URL: https://www.srigokulkrishnan.com/services/discovery
+For: Founders who have an idea but need clarity before investing in development.
+Problem: Building too early is the most expensive way to learn. Without clear requirements, priorities and a technical direction, budgets go into features nobody needed and architecture that has to be redone.
+Outcome: A written product brief, a prioritised MVP scope, an architecture direction and a phased roadmap you can build from, with me or with any team.
+Engagement model: Fixed scope
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: Problem definition, Product requirements, User journey mapping, Competitive analysis, MVP feature prioritisation, Technical feasibility assessment, Architecture direction, Development roadmap
+Handover: Product brief (PDF and editable doc), User journey maps, Prioritised feature list, Architecture direction notes, Phased roadmap, Walkthrough call
+Delivery phases: Understand (Problem statement and success criteria) → Shape (Prioritised MVP scope) → Check feasibility (Architecture direction) → Plan (Development roadmap)
+Not included: Visual design or high-fidelity screens; Writing production code; Market research with paid panels
+
+### Product Design & Design Systems
+URL: https://www.srigokulkrishnan.com/services/product-design
+For: Startups and established businesses that need a usable, consistent and scalable product experience.
+Problem: People sign up and get lost. Features exist but nobody finds them. Every new screen looks a little different from the last, and developers guess at the details.
+Outcome: Organised design files, a clickable prototype and a token-based design system that developers can implement without guessing.
+Engagement model: Fixed scope
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: UX architecture, User flows, Wireframes, High-fidelity interfaces, Interactive prototypes, Design systems, Responsive design, Developer handoff
+Handover: Organised Figma file, Design system: tokens, components, usage rules, Clickable prototype, Responsive layouts, Developer handoff notes, Walkthrough call
+Delivery phases: Map (User flows and IA) → Sketch (Wireframes) → Design (UI and design system) → Prove (Prototype and handoff)
+Not included: Front-end or back-end implementation; Brand identity work, unless added to scope; Copywriting beyond interface text
+
+### MVP & Product Engineering
+URL: https://www.srigokulkrishnan.com/services/mvp
+For: Founders who need to move from an idea to a working product in front of real users.
+Problem: The idea is clear but nothing exists yet. Hiring a full team is slow and expensive, and handing a spec to an agency loses the product thinking between design and code.
+Outcome: A deployed first version on one primary platform (web or Android) with its API, database, authentication and admin basics, plus the code in your repository and documentation to keep building.
+Engagement model: Fixed scope, milestones
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: Product discovery, UX/UI design, Application development, Backend APIs, Database implementation, Authentication, Essential integrations, Cloud deployment, Testing, Technical documentation
+Handover: Source code in your repository, Deployed app on your cloud account, Database schema and migrations, Admin basics, Technical documentation, Handover walkthrough
+Delivery phases: Scope (Signed-off scope) → Design (Clickable prototype) → Build (Weekly staging builds) → Launch (Production release)
+Not included: A second platform, unless scoped (e.g. web and Android); Ongoing feature work after launch (see Fractional); App store marketing assets
+
+### Web & Mobile Application Development
+URL: https://www.srigokulkrishnan.com/services/web-mobile
+For: Businesses that need a custom application, or improvements to a platform they already run.
+Problem: Off-the-shelf tools no longer fit how the business works, or an existing app is slow, fragile and hard to change.
+Outcome: Production code in your repository, deployed to your cloud account, with a handover walkthrough and documentation.
+Engagement model: Fixed scope or milestones
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: Web application, Android app (iOS where the project supports it), Backend development, API integrations, Real-time features, Admin dashboards, Cloud deployment, Application optimisation
+Handover: Production code in your repository, Deployment on your cloud account, API documentation, Admin dashboard where scoped, Release checklist, Handover walkthrough
+Delivery phases: Assess (Plan and milestones) → Design (Approved designs) → Build (Weekly staging builds) → Release (Production release)
+Not included: Hosting and third-party fees (billed to you directly); Features outside the written milestones; 24/7 support
+
+### AI Integration & Workflow Automation
+URL: https://www.srigokulkrishnan.com/services/ai-automation
+For: Businesses that want AI in practical operational processes, not as a demo.
+Problem: Teams lose hours to repetitive reading, sorting and data entry. AI could help, but nobody has worked out where it is safe to use, what it costs, or what happens when it is wrong.
+Outcome: A working integration with validation around the model output, a human approval step where it matters, a switch to turn it off, and a plan for measuring whether it works.
+Engagement model: Fixed scope
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: Workflow discovery, AI opportunity assessment, LLM integration, AI-powered product features, Agentic workflow development, Knowledge retrieval, Internal automation tools, Human approval steps, Evaluation and monitoring plan
+Handover: Integration code in your repository, Prompt and schema definitions, Evaluation examples, Kill switch and fallback path, Monitoring plan, Walkthrough call
+Delivery phases: Map the workflow (Opportunity assessment) → Prototype (Tested prototype) → Integrate (Production integration) → Measure (Evaluation and monitoring plan)
+Not included: Training custom models; Model provider fees (billed to you directly); Fully autonomous actions without a review step
+
+### Product & Architecture Audit
+URL: https://www.srigokulkrishnan.com/services/audit
+For: Businesses with an existing product that need an independent, honest assessment.
+Problem: The product works, mostly, but changes are slow, bugs keep returning and nobody can say with confidence what to fix first.
+Outcome: A written report with findings ranked by impact and effort, and a walkthrough call. Security notes are observations from a code and architecture review, not a penetration test or a certification.
+Engagement model: Fixed scope
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: UX audit, Architecture review, Codebase assessment, Performance assessment, Technical debt identification, Scalability considerations, Security risk observations, Prioritised recommendations
+Handover: Written audit report, Ranked findings with fixes, Architecture notes and diagrams, Security risk observations, Walkthrough call
+Delivery phases: Access (Audit plan) → Review (Findings log) → Prioritise (Prioritised recommendations) → Walk through (Report and walkthrough)
+Not included: Penetration testing or security certification; Implementing the fixes (can be scoped separately); Compliance sign-off
+
+### Fractional Product Engineering
+URL: https://www.srigokulkrishnan.com/services/fractional
+For: Startups that need ongoing product and engineering leadership before hiring a full internal team.
+Problem: Decisions about architecture, priorities and releases pile up with nobody senior to make them, and a full-time hire is months away.
+Outcome: A monthly retainer with the capacity, responsibilities, deliverables and boundaries written down before it starts, and reviewed each month.
+Engagement model: Monthly retainer
+Timeline: Agreed in the written plan
+Cost: Fixed quote after a discovery call
+Deliverables: Product strategy, Architecture decisions, Technical roadmap, Feature prioritisation, Design oversight, Hands-on development, AI adoption, Engineering guidance, Release planning
+Handover: Architecture decision records, Technical roadmap, Code and design reviews, Release plans, Monthly summary
+Delivery phases: Agree (Retainer agreement) → Orient (Initial findings) → Run (Monthly deliverables) → Review (Monthly report)
+Not included: Unlimited availability; Line management or hiring decisions; Work beyond the agreed monthly capacity
+
+## Products
+
+### StayOnMap
+URL: https://www.stayonmap.com · Case study: https://www.srigokulkrishnan.com/stayonmap
+Summary: StayOnMap replaces the broker-and-listing-site model of renting in India with a map. Tenants pan to a neighbourhood and see homes as pins; owners list for free and talk to tenants directly. I designed and engineered all of it: a React web app and an Expo Android app on one Node.js API, a PostgreSQL data model with trust and risk scoring, real-time chat, visit scheduling, an admin moderation queue, and a neighbourhood intelligence layer that refuses to guess.
+Status: Live on the web and Google Play · Platforms: Web & Android · Market: India · seven states
+Live features: Map-first discovery with filters and clustering; Six property types with type-aware listing wizard; Trust and risk scores with visible reasons; Real-time chat and notifications; Visit scheduling, availability and leases; Admin moderation and verification queue; Neighbourhood intelligence panels; WhatsApp listing assistant (rules and questionnaire)
+Stack: React + Vite, Expo, Express + Prisma, PostgreSQL, Socket.IO, Redis, GCP
+
+### Happenous
+URL: https://happenous.com · Case study: https://www.srigokulkrishnan.com/happenous
+Summary: Happenous answers one question: what can I actually do today? Hosts post real Activities at real places and times, others ask to join the Crew, and check-in proves they turned up. Reviews, Moments and Recognition unlock only after that. I designed and engineered the Expo Android app, the TypeScript API on PostgreSQL and PostGIS, the moderation console and the marketing site, all running on Google Cloud.
+Status: Live on Google Play · Platforms: Android · Market: Twenty Indian cities
+Live features: Activity discovery: For You, Nearby, Today, Weekend, map; Host an Activity in three steps; Join requests, waitlist and Crew chat; Rotating check-in codes, offline-capable; Reviews between people who checked in; Moments, Buddies and Recognition; Track and challenges
+Stack: Expo, TypeScript API, PostGIS, Cloud Run, Cloud SQL
+
+## Experience
+
+- Jul 2026 – present: Founder, Cosmonus Private Limited. Incorporated on 11 July 2026 as the company behind StayOnMap, Happenous and future products that start from the physical world. I own product, design, engineering and operations.
+
+- May 2026 – present: Founder, product design & engineering, StayOnMap & Happenous. Designed and engineered two products end to end: research, design systems, web and Android apps, APIs, data models, admin consoles, cloud infrastructure and releases.
+
+- Jun 2025 – May 2026: Senior UI/UX Designer, Ramel. Designed government applications for the Malaysian government: UI mockups and interactive prototypes.
+
+- Sep 2022 – Apr 2024: UI/UX Designer, Kripya Solution Pvt Ltd. Designed user flows, wireframes and high-fidelity screens for IoT productivity-monitoring tools with cross-functional teams.
+
+- Aug – Sep 2022: UI/UX Designer, Doodle Blue Innovations. Supported founders with user research, wireframes and prototypes for web and mobile projects, and contributed to style guides.
+
+- Mar 2021 – Jul 2022: Founder & product designer, AstusX LLP. Founded a design studio for startups: websites, brand identities, guidelines and marketing assets, delivered within agreed budgets and timelines.
+
+- Apr 2017 – Mar 2021: Brand, web and product designer, Freelance & contract. Brand identity, websites and product design for clients in India and the UK, including Fluid.work (UK), Thirus, Flawlex, Stopnosms and Game On, plus a two-month rebrand project with Bitfumes.
+
+- Education: Bachelor of Computer Science, Loyola Institute of Technology, 2013 – 2017
+
+## How AI is used
+I use AI throughout the lifecycle: Claude Code and agentic workflows for implementation, review and documentation, and LLMs as features where they earn their place. AI speeds up execution. It does not own decisions. Product choices, architecture, code review, testing and what goes to production remain my responsibility, and every AI feature I ship has a defined failure mode and a way to switch it off.
+
+## Frequently asked questions
+Q: Do you work with clients outside India?
+A: Yes. I'm based in Chennai and work remotely with clients worldwide, subject to availability. Calls are scheduled around your timezone and progress is shared in writing every week.
+Q: Who will actually do the work?
+A: I do. You work directly with me from discovery to deployment. If a project needs a specialist I don't cover, I'll say so before it starts.
+Q: How do you use AI?
+A: As a tool for speed, not a substitute for judgement. I use Claude Code and agentic workflows to implement, review and document faster. Architecture, code review, testing and what goes to production are my responsibility.
+Q: Is the first call free?
+A: Yes. The first discovery call is free. We talk through what you're building and whether I'm the right fit, with no obligation to go further.
+Q: How is pricing decided?
+A: After a discovery call I send a written plan with scope, milestones and a fixed price for that scope. Retainers have their capacity and boundaries written down.
+Q: Who owns the code and designs?
+A: You do. Code lives in your repository and designs in your workspace from the start, and everything is handed over with documentation.
+
+## Client testimonials (verbatim)
+- "Gokul is very proactive, taking charge of design projects and making sure everything is followed up on. He produces good content quickly, and engages with clients to make sure that he is meeting the brief. He is friendly and great to work with." (Shruthi Balasa, Founder, Thirus)
+- "Our company brand is our identity. Gokul went above and beyond the usual to understand us and help us build a brand that represents us and is unique. Great working with him." (Dan Justin, CEO, Fluid.work UK)
+- "Gokul demonstrated exceptional professionalism and skill throughout our project. He quickly grasped the project requirements and delivered a polished, fully functional website within a tight timeframe. His communication was clear and consistent, and he approached feedback with a collaborative attitude, ensuring every detail met expectations." (Sabari Smat, Founder, Flawlex)
+- "I am very delighted and happy with this organization's support, they evaluate my startup niche and provided the defined digital support for establishing a website and took their effort to escalate our presence in social media networks. Thanks for the effective service and support. Really wonderful working with Gokul" (Monish Prashanth, ex-CEO, Stopnosms)
+- "Working with Gokul was one of the best experiences I’ve had. He delivered a clean, responsive website in just two days—exactly what I needed. No rush, no stress—just a true commitment to getting it right. His design and development skills are excellent, but it’s his reliability and willingness to go the extra mile that really stand out. I’d gladly work with him again. Great job, Gokul!" (Harsha, Project RhineX Circle)
+- "Working with Sri Gokul Krishnan at Bitfumes was a great experience. His creativity, attention to detail, and ability to deliver impactful designs stood out. On our rebranding project, his visuals boosted customer engagement by 20%. Gokul is reliable, meets deadlines, and communicates clearly. Highly recommended!" (Manpreet Singh, Freelance developer)

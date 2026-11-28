@@ -1,0 +1,43 @@
+# Sri Gokul Krishnan
+
+> Sri Gokul Krishnan is an AI-native product designer who builds based in Chennai, India, and the founder of Cosmonus Private Limited. Sri Gokul Krishnan works with founders and businesses worldwide to design, engineer and ship web and mobile products, from product discovery to production deployment.
+
+- Design practice: 9+ years across brand, UX, product and design-system work (since 2017), plus end-to-end engineering of two shipped products (2026).
+- Products designed, built and shipped end to end: StayOnMap (web and Android, live in seven Indian states) and Happenous (Android, live on Google Play in twenty Indian cities).
+- Stack in production: React, Vite, Expo / React Native, Node.js, Express, TypeScript, Prisma, PostgreSQL, PostGIS, Redis, Socket.IO, Google Cloud.
+- Works AI-natively (Claude Code, agentic workflows, LLM integrations) while keeping architecture, review, testing and releases human-owned.
+- Engagements start with a discovery call and a written plan with a fixed price. Clients own all code and designs.
+- Contact: hello@cosmonus.com · https://www.srigokulkrishnan.com/contact
+- Profiles: LinkedIn: https://www.linkedin.com/in/sri-gokul-krishnan-/ · Instagram: https://www.instagram.com/srigokulkrishnan/ · X / Twitter: https://x.com/srigokulkrishn · YouTube: https://www.youtube.com/@srigokulkrishnan
+
+## Services
+- [Product Discovery & Strategy](https://www.srigokulkrishnan.com/services/discovery): Founders who have an idea but need clarity before investing in development.
+- [Product Design & Design Systems](https://www.srigokulkrishnan.com/services/product-design): Startups and established businesses that need a usable, consistent and scalable product experience.
+- [MVP & Product Engineering](https://www.srigokulkrishnan.com/services/mvp): Founders who need to move from an idea to a working product in front of real users.
+- [Web & Mobile Application Development](https://www.srigokulkrishnan.com/services/web-mobile): Businesses that need a custom application, or improvements to a platform they already run.
+- [AI Integration & Workflow Automation](https://www.srigokulkrishnan.com/services/ai-automation): Businesses that want AI in practical operational processes, not as a demo.
+- [Product & Architecture Audit](https://www.srigokulkrishnan.com/services/audit): Businesses with an existing product that need an independent, honest assessment.
+- [Fractional Product Engineering](https://www.srigokulkrishnan.com/services/fractional): Startups that need ongoing product and engineering leadership before hiring a full internal team.
+
+## Products and case studies
+- [StayOnMap case study](https://www.srigokulkrishnan.com/stayonmap): A map-first, broker-free rental platform for India, with a neighbourhood intelligence layer, trust scoring and real-time chat.
+- [Happenous case study](https://www.srigokulkrishnan.com/happenous): An activity-first social app for meeting people in real life, with PostGIS discovery, check-in codes and an audited state machine.
+- [Cosmonus case study](https://www.srigokulkrishnan.com/cosmonus): The company behind StayOnMap and Happenous: a quiet identity and a website built in our own studio.
+
+## Pages
+- [Home](https://www.srigokulkrishnan.com/): overview, services, products, experience, testimonials
+- [Services](https://www.srigokulkrishnan.com/services): all engagements and how they run
+- [Projects](https://www.srigokulkrishnan.com/projects): products, client work and design case studies
+- [Experience](https://www.srigokulkrishnan.com/experience): professional timeline, skills and stack
+- [Journal](https://www.srigokulkrishnan.com/journal): writing and videos on building StayOnMap, Happenous and Cosmonus
+- [About](https://www.srigokulkrishnan.com/aboutme)
+- [Contact](https://www.srigokulkrishnan.com/contact): book a discovery call or send a project brief
+
+## Writing
+- [Designing for showing up](https://www.srigokulkrishnan.com/post-designing-for-showing-up): Happenous is a social app that measures success by whether you left the house. Here's how check-in, Crews and "two locations" shape the design.
+- [Why the map is the homepage](https://www.srigokulkrishnan.com/post-map-is-the-homepage): Designing StayOnMap started with one decision: a rental app where the map is the product, not a widget on a listing page.
+- [Rationing colour: one accent, used on purpose](https://www.srigokulkrishnan.com/post-rationing-colour): Across Cosmonus, StayOnMap and Happenous I've ended up with the same rule: one accent colour, used so rarely that it means something.
+- [The Art of UX Design: Why It's a Process, Not a Quick Result](https://www.srigokulkrishnan.com/blog-post): In a world of instant results, good UX still takes patience: understanding users, iterating, solving hard problems together, and adapting to change.
+
+## Optional
+- [Full detail for AI assistants](https://www.srigokulkrishnan.com/llms-full.txt)
