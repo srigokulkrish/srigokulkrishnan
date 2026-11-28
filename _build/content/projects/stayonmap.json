@@ -1,14 +1,14 @@
 {
   "title": "StayOnMap",
-  "tagline": "Find your home on the map",
+  "tagline": "A map-first, broker-free rental platform built around spatial intelligence",
   "meta": [
     [
       "Type",
-      "Product"
+      "My product"
     ],
     [
       "Role",
-      "Founder · design and development"
+      "Founder · product, design, engineering"
     ],
     [
       "Platforms",
@@ -19,8 +19,12 @@
       "India · seven states"
     ],
     [
+      "Built",
+      "May 2026 onwards · 811 commits"
+    ],
+    [
       "Status",
-      "Live"
+      "Live on the web and Google Play"
     ]
   ],
   "links": [
@@ -36,7 +40,7 @@
   "hero": "./assets/img/stayonmap/primary.jpg",
   "sections": [
     {
-      "heading": "The problem",
+      "heading": "Product context & business problem",
       "body": [
         {
           "p": "Renting in India still runs through brokers, listing sites full of duplicates, and photos that rarely match the flat. A tenant scrolls through endless lists without knowing where anything really is or whether it can be trusted, and an owner pays a middleman to reach them."
@@ -47,7 +51,44 @@
       ]
     },
     {
-      "heading": "The map is the homepage",
+      "heading": "Target users",
+      "body": [
+        {
+          "pairs": [
+            [
+              "Tenants",
+              "Search by area, budget, BHK and furnishing, book visits and chat with owners."
+            ],
+            [
+              "Owners",
+              "List for free through a guided wizard or WhatsApp, manage visits, leases and reviews."
+            ],
+            [
+              "Business hosts",
+              "PGs, shops and short stays need a Business-tier account before they can list."
+            ],
+            [
+              "Administrators",
+              "A separate web-only console with its own authentication for moderation and verification."
+            ]
+          ]
+        },
+        {
+          "gallery": [
+            {
+              "img": "./assets/img/stayonmap/journey-find.jpg",
+              "caption": "Tenants start from a neighbourhood, not a list."
+            },
+            {
+              "img": "./assets/img/stayonmap/owner-meeting.jpg",
+              "caption": "Owners meet tenants directly, without a broker."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Product strategy",
       "body": [
         {
           "p": "The single biggest design decision was to make the map the product, not a widget on a listing page. On both web and mobile you don't scroll a feed: you pan to the neighbourhood you care about and the homes there appear as pins. Panels, sheets and cards float over the map instead of replacing it."
@@ -58,11 +99,23 @@
         {
           "img": "./assets/img/stayonmap/card-map.jpg",
           "caption": "Discovery starts from a place, not a list."
+        },
+        {
+          "gallery": [
+            {
+              "img": "./assets/img/stayonmap/journey-visit.jpg",
+              "caption": "Visit: book a time with the owner in the app."
+            },
+            {
+              "img": "./assets/img/stayonmap/journey-move-in.jpg",
+              "caption": "Move in: leases offered and signed in the app."
+            }
+          ]
         }
       ]
     },
     {
-      "heading": "Designing for trust",
+      "heading": "Design challenges",
       "body": [
         {
           "p": "Every listing carries a Trust and Risk score built from reviews, reports and owner verification, so a renter can judge whether a home and its owner are real before they visit. A score is only useful if it shows its reasons, so the UI never shows a bare number: it shows what went into it."
@@ -73,12 +126,10 @@
         {
           "img": "./assets/img/stayonmap/card-trust.jpg",
           "caption": "Trust signals sit on the listing itself."
-        }
-      ]
-    },
-    {
-      "heading": "Six kinds of property, one flow",
-      "body": [
+        },
+        {
+          "sub": "Six kinds of property, one flow"
+        },
         {
           "p": "StayOnMap lists apartments, houses, land, PGs, shops and short stays. A generic form would be subtly wrong for most of them, so each type is asked the questions that fit it: a plot is never asked about bedrooms, a short stay is booked by the night, and a shop's commute is measured to the city centre rather than an office park."
         },
@@ -142,14 +193,259 @@
             "A spacing scale of 4, 8, 12, 16, 20, 24, 32, 40, 48 and 64, and four radii: 8, 12, 16 and 24.",
             "Every list handles loading, empty and error states. There's never blank space."
           ]
+        },
+        {
+          "img": "./assets/img/stayonmap/design-system-components.png",
+          "caption": "Components from the shared design-system bundle, rendered for review."
         }
       ]
     },
     {
-      "heading": "Under the hood",
+      "heading": "Engineering challenges",
       "body": [
         {
-          "p": "A React and Vite web app and an Expo (React Native) Android app share one Node.js, Express, Prisma and PostgreSQL backend, with Socket.io for real-time chat and notifications. Neighbourhood facts are computed once per ~150 m map cell rather than per listing, which is what made the intelligence layer affordable to run."
+          "list": [
+            "Viewport-based retrieval: the map asks only for what is on screen, and only what a pin needs, so panning stays fast on mid-range Android phones.",
+            "Honest neighbourhood data: every derived fact needs a provenance and a computed confidence, enforced by tests rather than by convention.",
+            "Two clients, one API: the web and Android apps share every endpoint, so validation, authorisation and response shapes live on the server.",
+            "Untrusted model output: LLM features must never be able to write a hallucinated value into a listing."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technical architecture",
+      "body": [
+        {
+          "diagram": [
+            [
+              "Clients",
+              [
+                "React + Vite web app",
+                "Expo Android app",
+                "Admin console (web)"
+              ]
+            ],
+            [
+              "Edge",
+              [
+                "nginx · same-origin /api/v1",
+                "Socket.IO (JWT handshake)"
+              ]
+            ],
+            [
+              "Application",
+              [
+                "Express API · feature modules",
+                "Trust & risk scoring",
+                "Spatial intelligence · 10 modules",
+                "pg-boss background jobs"
+              ]
+            ],
+            [
+              "Data & services",
+              [
+                "PostgreSQL via Prisma",
+                "Redis (Upstash): cache, rate limits, socket adapter",
+                "Supabase Storage: images",
+                "Google Maps · OpenStreetMap POIs"
+              ]
+            ]
+          ]
+        },
+        {
+          "sub": "How the map loads homes"
+        },
+        {
+          "steps": [
+            [
+              "Viewport settles",
+              "The map's idle event fires, debounced by 400 ms, and the bounds are read."
+            ],
+            [
+              "Bounds query",
+              "GET /properties/pins with south-west and north-east corners."
+            ],
+            [
+              "Indexed filter",
+              "Prisma filters indexed lat and lng columns with BETWEEN, active listings only."
+            ],
+            [
+              "Minimal payload",
+              "Each pin returns id, position and rent, nothing more. Details load on tap."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technology stack",
+      "body": [
+        {
+          "pairs": [
+            [
+              "Web",
+              "React 18, Vite, Tailwind CSS, Zustand, TanStack Query, supercluster"
+            ],
+            [
+              "Mobile",
+              "Expo, React Native, react-native-maps, EAS builds"
+            ],
+            [
+              "API",
+              "Node.js, Express, Prisma, zod, Socket.IO, helmet, rate limiting"
+            ],
+            [
+              "Data",
+              "PostgreSQL, Redis (Upstash), Supabase Storage, pg-boss"
+            ],
+            [
+              "Infrastructure",
+              "Google Cloud VM, nginx, systemd, GitHub Actions, Sentry"
+            ],
+            [
+              "AI",
+              "Claude API (Haiku) for risk scoring and message extraction, behind a provider switch"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Key product features",
+      "body": [
+        {
+          "img": "./assets/img/stayonmap/ui-listing-android.png",
+          "caption": "A listing on Android: rent, deposit, trust details and a visit request. Frame from the StayOnMap launch video."
+        },
+        {
+          "status": [
+            [
+              "Map-first discovery with filters and clustering",
+              "live"
+            ],
+            [
+              "Six property types with type-aware listing wizard",
+              "live"
+            ],
+            [
+              "Trust and risk scores with visible reasons",
+              "live"
+            ],
+            [
+              "Real-time chat and notifications",
+              "live"
+            ],
+            [
+              "Visit scheduling, availability and leases",
+              "live"
+            ],
+            [
+              "Admin moderation and verification queue",
+              "live"
+            ],
+            [
+              "Neighbourhood intelligence panels",
+              "live"
+            ],
+            [
+              "WhatsApp listing assistant (rules and questionnaire)",
+              "live"
+            ],
+            [
+              "LLM extraction and AI fraud scoring",
+              "gated"
+            ],
+            [
+              "Measured walking times",
+              "planned"
+            ],
+            [
+              "Payments",
+              "planned"
+            ]
+          ]
+        },
+        {
+          "p": "Gated means built and tested but switched off in production by configuration. Planned means designed or documented, not built."
+        }
+      ]
+    },
+    {
+      "heading": "Architectural decisions",
+      "body": [
+        {
+          "sub": "Bounding boxes before PostGIS"
+        },
+        {
+          "p": "Pins are fetched with a bounding-box filter on indexed latitude and longitude columns, and distances are computed with haversine in application code. At the current scale this is simpler to operate than PostGIS. The architecture notes name the tipping points that would change it, starting at around 100,000 listings."
+        },
+        {
+          "sub": "Compute neighbourhood facts per cell, not per listing"
+        },
+        {
+          "p": "Neighbourhood facts are computed once per geohash-7 cell, about 153 m across, and shared by every listing inside it. That is what made the intelligence layer affordable to run."
+        },
+        {
+          "sub": "Facts declare where they came from"
+        },
+        {
+          "p": "Every fact is labelled measured, derived or estimated, and confidence is computed from the inputs actually available. Tests walk every module's real output and fail if a fact is missing its provenance. The platform deliberately shows no flood risk and no assumed walking times, because it cannot measure them yet."
+        },
+        {
+          "sub": "The model suggests, the server decides"
+        },
+        {
+          "p": "LLM output is parsed, validated against a zod schema, then validated again field by field before anything is stored. The WhatsApp assistant is complete without the model: rules and a questionnaire handle the flow, and the model only helps it understand more sentences."
+        },
+        {
+          "sub": "Separate identities for users and administrators"
+        },
+        {
+          "p": "Authentication is a custom JWT with separate secrets for users and admins, so a user token can never be used on the admin console. Socket connections verify the same token on the server instead of trusting a client-supplied id."
+        }
+      ]
+    },
+    {
+      "heading": "Testing & deployment",
+      "body": [
+        {
+          "p": "The repository has 177 test files across the API, the web app and the mobile app. Every push runs lint, tests, a production build and a dependency audit for each of the three, plus an Android export for the mobile app."
+        },
+        {
+          "p": "Merging to the main branch deploys automatically: CI connects to the production VM, builds, runs database migrations and restarts the API under systemd. Errors are reported to Sentry from both the API and the web app."
+        }
+      ]
+    },
+    {
+      "heading": "Outcomes",
+      "body": [
+        {
+          "p": "StayOnMap is live on the web and on Android across seven Indian states. I don't publish user or revenue numbers here until they are worth reporting accurately."
+        }
+      ]
+    },
+    {
+      "heading": "Lessons learned",
+      "body": [
+        {
+          "list": [
+            "Honesty rules last only when tests enforce them. Conventions drift; a failing test does not.",
+            "A complete non-AI path makes an AI feature safe to ship. The WhatsApp flow works with the model switched off.",
+            "Audit before rewriting. A spatial-platform audit argued against a rewrite and set a phase order instead."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Roadmap",
+      "body": [
+        {
+          "list": [
+            "Measured walking times once a routing service is in place.",
+            "Server-side clustering and PostGIS when listing volume reaches the documented tipping points.",
+            "Payments and subscriptions, currently on hold."
+          ]
         },
         {
           "img": "./assets/img/stayonmap/visit-band.jpg",
@@ -157,5 +453,6 @@
         }
       ]
     }
-  ]
+  ],
+  "summary": "StayOnMap replaces the broker-and-listing-site model of renting in India with a map. Tenants pan to a neighbourhood and see homes as pins; owners list for free and talk to tenants directly. I designed and engineered all of it: a React web app and an Expo Android app on one Node.js API, a PostgreSQL data model with trust and risk scoring, real-time chat, visit scheduling, an admin moderation queue, and a neighbourhood intelligence layer that refuses to guess."
 }
