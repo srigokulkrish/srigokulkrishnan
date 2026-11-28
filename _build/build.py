@@ -237,6 +237,16 @@ def analytics() -> str:
     return f'\n  <script defer data-domain="{e(d)}" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>'
 
 
+def verify_meta() -> str:
+    v = CFG.get("site_verification", {})
+    out = ""
+    if v.get("google"):
+        out += f'\n  <meta name="google-site-verification" content="{e(v["google"])}">'
+    if v.get("bing"):
+        out += f'\n  <meta name="msvalidate.01" content="{e(v["bing"])}">'
+    return out
+
+
 def layout(title: str, description: str, body: str, current: str = "", image: str = "", whatsapp: bool = True,
            name: str = "", full_title: str = "", jsonld: list | None = None, index: bool = True, og_type: str = "website") -> str:
     full = full_title or (f"{title} · {SITE['name']}" if len(title) <= 44 else title)
@@ -262,7 +272,7 @@ def layout(title: str, description: str, body: str, current: str = "", image: st
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(full)}</title>
   <meta name="description" content="{e(description)}">
-  <meta name="author" content="{e(SITE['name'])}">
+  <meta name="author" content="{e(SITE['name'])}">{verify_meta()}
   <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="{og_type}">

@@ -43,7 +43,11 @@
       "plausible_domain": "",
       "$comment": "Analytics intentionally off (owner decision, 2026-11-29). Leave empty."
     },
-    "booking_channel": "whatsapp"
+    "booking_channel": "whatsapp",
+    "site_verification": {
+      "google": "r3Oar1nXHqVcZxvLutX-FOBNNyiXWb_TqhKVrIFtIa8",
+      "bing": ""
+    }
   },
   "hero": {
     "eyebrow": "Product designer who builds · Chennai, India",
