@@ -1243,3 +1243,7 @@ main > .hero:first-child { border-top: 0; }
 .vempty-follow a { font-weight: 600; }
 @media (max-width: 700px) { .vempty { grid-template-columns: 1fr; } .vempty-art { min-height: 160px; border-right: 0; border-bottom: 1px solid var(--line); } }
 @media (max-width: 640px) { #writing .post-list, #videos .vgrid, #videos .vempty { margin-bottom: -44px; } }
+
+/* Performance: the first screen paints immediately. Reveal animations apply only below the fold,
+   so the hero headline and intro are never held back (they are the Largest Contentful Paint). */
+.js .hero .reveal, .js .case-hero .reveal, .js .article-head .reveal { opacity: 1; transform: none; transition: none; }
