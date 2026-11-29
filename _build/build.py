@@ -172,11 +172,12 @@ def call_btn(label: str = "Book a free discovery call", cls: str = "btn") -> str
 
 # ---------------------------------------------------------------- layout
 NAV = [("Home", "/index.html"), ("Services", "/services.html"), ("Projects", "/projects.html"),
-       ("Experience", "/experience.html"), ("Journal", "/journal.html"), ("About", "/aboutme.html")]
+       ("Journal", "/journal.html"), ("About", "/aboutme.html")]
+EXPERIENCE_HREF = "/aboutme.html#experience"   # the former Experience page is a section of About
 PAGES: list[str] = []
 THEME_JS = "document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"
 CSS_V, JS_V = version("assets/site/site.css"), version("assets/site/site.js")
-FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
 
 
 def canonical(name: str) -> str:
@@ -226,7 +227,8 @@ def announce() -> str:
     a = CFG["availability"]
     if not a.get("enabled"):
         return ""
-    return (f'<div class="announce"><div class="wrap"><span class="pulse" aria-hidden="true"></span><p>{e(a["text"])}</p>'
+    return (f'<div class="announce"><div class="wrap"><span class="pulse" aria-hidden="true"></span><p><span class="announce-long">{e(a["text"])}</span>'
+            f'<span class="announce-short">{e(a.get("short") or a["text"])}</span></p>'
             f'<a class="{ev("Announcement CTA")}" href="{BRIEF_HREF}">{e(a["cta"])} {RARROW}</a></div></div>')
 
 
@@ -273,8 +275,7 @@ def layout(title: str, description: str, body: str, current: str = "", image: st
   <title>{e(full)}</title>
   <meta name="description" content="{e(description)}">
   <meta name="author" content="{e(SITE['name'])}">{verify_meta()}
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f7f4">
   <meta property="og:type" content="{og_type}">
   <meta property="og:title" content="{e(full)}">
   <meta property="og:description" content="{e(description)}">{og_img}
@@ -391,8 +392,9 @@ def product_feature(slug: str, flip: bool = False) -> str:
     live = [f for f, s in next(b["status"] for sec in d["sections"] for b in sec["body"] if "status" in b) if s == "live"][:4]
     meta = dict(d["meta"])
     return f"""<article class="product{' product--flip' if flip else ''} reveal">
-  <a class="product-media" href="/{slug}.html" tabindex="-1" aria-hidden="true"><span class="frame-bar"><span class="frame-url">{e(domain)}</span><span class="badge badge--live">{e(meta.get('Status', ''))}</span></span>{img(p['card'], '', width=1400)}</a>
+  <a class="product-media" href="/{slug}.html" tabindex="-1" aria-hidden="true">{img(p['card'], '', width=1400)}</a>
   <div class="product-body">
+    <p class="pcard-status"><span class="pcard-dot" aria-hidden="true"></span>{e(meta.get('Status', ''))}</p>
     <span class="card-kind">{e(p['kind'])}</span>
     <h3><a href="/{slug}.html">{e(p['title'])}</a></h3>
     <p>{e(p['summary'])}</p>
@@ -411,12 +413,13 @@ def product_card(slug: str, media: bool = True) -> str:
     where = " · ".join(x for x in (meta.get("Platforms") or meta.get("Platform"), meta.get("Market")) if x)
     visit = (f'<a class="btn btn--sm btn--ghost {ev("Live Product Click")}" href="{e(site)}" target="_blank" rel="noopener">Visit {e(domain)} {ARROW}</a>'
              if site else "")
-    pic = f'''<a class="pcard-media" href="/{slug}.html" tabindex="-1" aria-hidden="true"><span class="frame-bar"><span class="frame-url">{e(domain)}</span><span class="badge badge--live">{e(meta.get('Status', ''))}</span></span>{img(p['card'], '', width=1400)}</a>''' if media else ""
+    pic = f'''<a class="pcard-media" href="/{slug}.html" tabindex="-1" aria-hidden="true">{img(p['card'], '', width=1400)}</a>''' if media else ""
     return f"""<article class="pcard reveal">
   {pic}
   <div class="pcard-body">
-    <p class="card-kind">{e(where)}</p>
+    <p class="pcard-status"><span class="pcard-dot" aria-hidden="true"></span>{e(meta.get('Status', ''))}</p>
     <h3><a href="/{slug}.html">{e(p['title'])}</a></h3>
+    <p class="card-kind">{e(where)}</p>
     <p class="pcard-sum">{e(p['summary'])}</p>
     <p class="pcard-label">Live today</p>
     <ul class="ticks ticks--one">{"".join(f"<li>{e(x)}</li>" for x in live)}</ul>
@@ -640,7 +643,7 @@ def build_index() -> None:
         <h2 id="about">A product designer who <span class="serif">builds</span>.</h2>
         {''.join(f'<p>{e(x)}</p>' for x in a['short'])}
         <dl class="spec">{profile}</dl>
-        <div class="btns"><a class="btn btn--ghost" href="/aboutme.html">More about me {RARROW}</a><a class="btn btn--ghost" href="/experience.html">Full experience {RARROW}</a></div>
+        <div class="btns"><a class="btn btn--ghost" href="/aboutme.html">More about me {RARROW}</a><a class="btn btn--ghost" href="{EXPERIENCE_HREF}">Full experience {RARROW}</a></div>
         <ul class="hero-social" aria-label="Social profiles">{socials}</ul>
       </div>
     </div>
@@ -680,7 +683,7 @@ def build_index() -> None:
 
 <section class="section" aria-labelledby="journey">
   <div class="wrap">
-    {head("Experience", "A <span class=\"serif\">multidisciplinary</span> journey.", "journey", f'<a class="btn btn--ghost" href="/experience.html">Full experience {RARROW}</a>', n="06")}
+    {head("Experience", "A <span class=\"serif\">multidisciplinary</span> journey.", "journey", f'<a class="btn btn--ghost" href="{EXPERIENCE_HREF}">Full experience {RARROW}</a>', n="06")}
     {timeline(limit=3)}
   </div>
 </section>
@@ -852,15 +855,13 @@ def build_projects() -> None:
                                   jsonld=[person_ld(), crumbs_ld(trail)]))
 
 
-def build_experience() -> None:
-    trail = [("Home", "/index.html"), ("Experience", "/experience.html")]
+def experience_sections() -> str:
+    """Career, founder story, design-to-engineering, tools and AI: the About page's second half."""
     stack = "".join(f'<div class="cap reveal"><h3>{e(n)}</h3><p class="cap-tools">{e(t)}</p><p>{e(w)}</p></div>' for n, t, w in SITE["stack"])
     d2e = "".join(f'<li class="reveal"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in SITE["design_to_engineering"])
     ed = SITE["education"]
-    body = f"""{page_hero("Experience", "A <span class=\"serif\">multidisciplinary</span> journey.",
-                    "Nine years across brand, UX, product design and engineering, now applied end to end as a founder and consultant.", trail)}
-<section class="section section--flush" aria-labelledby="timeline"><div class="wrap">
-  {head("Professional timeline", "Where I've worked", "timeline")}
+    return f"""<section class="section" id="experience" aria-labelledby="timeline"><div class="wrap">
+  {head("Experience", "Where I've worked", "timeline", lead="Nine years across brand, UX, product design and engineering, now applied end to end as a founder and consultant.")}
   {timeline(full=True)}
   <p class="edu reveal"><span class="kicker">Education</span> {e(ed[0])} · {e(ed[1])} · {e(ed[2])}</p>
 </div></section>
@@ -876,19 +877,14 @@ def build_experience() -> None:
   {head("Design → engineering", "How design experience shapes my engineering", "d2e")}
   <ul class="three">{d2e}</ul>
 </div></section>
-<section class="section" aria-labelledby="caps"><div class="wrap">
+<section class="section" id="skills" aria-labelledby="caps"><div class="wrap">
   {head("Skills & capabilities", "Tools, and where I actually use them", "caps", lead="Every tool listed here is in use in a production codebase I own. No logo walls.")}
   <div class="caps">{stack}</div>
 </div></section>
 <section class="section" aria-labelledby="ai"><div class="wrap split">
   {head("AI-native, human-accountable", "How I use AI", "ai")}
   <div class="prose reveal">{''.join(f'<p>{e(p)}</p>' for p in SITE['ai_stance'])}</div>
-</div></section>
-{cta()}"""
-    write("experience.html", layout("Experience", f"{SITE['name']}'s timeline from freelance design in 2017 to founding Cosmonus: AstusX, Kripya Solution, StayOnMap and Happenous, plus skills and stack.",
-                                    body, "/experience.html", SITE["about"]["photo"], name="experience.html",
-                                    full_title=f"Experience & Skills · {SITE['name']}",
-                                    jsonld=[person_ld(), crumbs_ld(trail)]))
+</div></section>"""
 
 
 def options(items, selected: str = "") -> str:
@@ -994,10 +990,12 @@ def build_about() -> None:
   </div>
   <div class="about-photo reveal">{img(a['photo'], f"Portrait of {SITE['name']}", eager=True, width=900)}</div>
 </div></section>
+{experience_sections()}
 {quotes_block()}
 {cta()}"""
-    write("aboutme.html", layout("About", f"About {SITE['name']}: AI-native product designer and full-stack engineer in Chennai, founder of Cosmonus and builder of StayOnMap and Happenous.",
+    write("aboutme.html", layout("About", f"About {SITE['name']}: AI-native product designer and full-stack engineer in Chennai, founder of Cosmonus and builder of StayOnMap and Happenous. Career timeline from 2017, skills and stack.",
                                  body, "/aboutme.html", a["photo"], name="aboutme.html",
+                                 full_title=f"About & Experience · {SITE['name']}",
                                  jsonld=[person_ld(), crumbs_ld(trail), {"@type": "ProfilePage", "url": canonical("aboutme.html"), "mainEntity": {"@id": f"{ORIGIN}/#person"}}]))
 
 
@@ -1170,6 +1168,8 @@ def build_netlify() -> None:
 /work.html            /projects            301!
 /blog                 /journal             301!
 /blog.html            /journal             301!
+/experience           /aboutme#experience  301!
+/experience.html      /aboutme#experience  301!
 /traffic%20monitoring.html  /traffic-monitoring  301!
 /traffic%20monitoring       /traffic-monitoring  301!
 # Source, build and tooling folders are not part of the site (draft prices live in _build).
@@ -1260,9 +1260,8 @@ def build_llms() -> None:
 - [Home]({ORIGIN}/): overview, services, products, experience, testimonials
 - [Services]({ORIGIN}/services): all engagements and how they run
 - [Projects]({ORIGIN}/projects): products, client work and design case studies
-- [Experience]({ORIGIN}/experience): professional timeline, skills and stack
 - [Journal]({ORIGIN}/journal): writing and videos on building StayOnMap, Happenous and Cosmonus
-- [About]({ORIGIN}/aboutme)
+- [About]({ORIGIN}/aboutme): story, professional timeline, founder journey, skills and stack, how I use AI
 - [Contact]({ORIGIN}/contact): book a discovery call or send a project brief
 
 ## Writing
@@ -1341,7 +1340,6 @@ if __name__ == "__main__":
     for i, s in enumerate(SERVICES, 1):
         build_service(i, s)
     build_projects()
-    build_experience()
     build_contact()
     build_thanks()
     build_about()
@@ -1355,7 +1353,7 @@ if __name__ == "__main__":
     build_netlify()
     build_llms()
     build_seo_files()
-    for old in ("work.html", "traffic monitoring.html", "blog.html"):
+    for old in ("work.html", "traffic monitoring.html", "blog.html", "experience.html"):
         if (ROOT / old).exists():
             (ROOT / old).unlink()
             print("  removed", old, "(301 in _redirects)")
