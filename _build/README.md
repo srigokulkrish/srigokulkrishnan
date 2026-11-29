@@ -29,7 +29,7 @@ product repositories, or a client's own words. No invented users, revenue, metri
 9. 08 Writing
 10. Call to action
 
-The capability layers and the full timeline are on the Experience page.
+The full timeline and skills are on the About page (`#experience`, `#skills`); there is no separate Experience page.
 
 ## Information architecture
 
@@ -39,9 +39,8 @@ The capability layers and the full timeline are on the Experience page.
 | Services | `services.html` + `services/<slug>.html` | Overview and one landing page per service (SEO + conversion) |
 | Projects | `projects.html` (`/work` → 301) | Products, client work, design case studies |
 | Case studies | `<slug>.html` | StayOnMap, Happenous and Cosmonus use the engineering format (summary, users, challenges, architecture, stack, features with status, decisions, testing, outcomes, lessons, roadmap) |
-| Experience | `experience.html` | Timeline, founder journey, design → engineering, capabilities, AI stance |
 | Journal | `journal.html` (`/blog` → 301), `post-*.html`, `blog-post.html` | Writing (category filters) and Videos; post URLs unchanged |
-| About | `aboutme.html` | Story, philosophy, contact |
+| About | `aboutme.html` (`/experience` → 301 to `#experience`) | Story, philosophy, work with me, then the experience sections: timeline (`#experience`), founder journey, design → engineering, skills (`#skills`), AI stance, testimonials |
 | Contact | `contact.html` | Discovery call + project enquiry form |
 
 Funnel: search / LinkedIn / referrals → landing page → services, projects, writing → proof and
@@ -93,8 +92,9 @@ are also added to each service's JSON-LD `Offer`. `_build/` is blocked from publ
 ## Design system (`assets/site/site.css`)
 
 - **Frame layout:** one content column (max 1240px) with 1px vertical rails at its edges. Each section has a hairline above and below, with an empty 40px strip between sections. Inside a section, content is a grid of square cells divided by hairlines. The "Frame theme" block at the end of the CSS controls this.
-- **Tokens:** a calm off-white palette (`--bg` #f8f7f4) with ink #171715, hairlines #e4e2dc and one accent, burnt orange #c2410c. There's a matching dark theme. All corners are square.
-- **Type:** Inter Tight for headings, Inter for body text, Instrument Serif italic for accent words (`.serif` spans in the content, shown in the accent colour), and JetBrains Mono for labels, specs, dates and tags. Section labels are small uppercase letter-spaced text.
+- **Tokens:** a calm off-white palette (`--bg` #f8f7f4) with ink #171715, hairlines #dbd8d0 and one primary colour, jade: deep jade #007A52 for text and buttons (#3fcf95 in the dark theme), with classic jade #00A86B only in gradients, glows and the hero swash. No pink. The call-to-action block uses `--art-*` tokens, so the whole palette changes from the top of `site.css`. The site opens in the light theme; dark is only switched on with the header toggle and remembered per browser. All corners are square.
+- **Art direction:** faint paper grain over the page, two slow jade glows behind the home hero, a hand-drawn swash under the hero's accent word, accent words in a jade gradient, a full jade call-to-action block, and buttons and cards that lift off an offset shadow on hover. All motion stops under `prefers-reduced-motion`.
+- **Type:** Space Grotesk for headings, Inter for body text, Instrument Serif italic for accent words (`.serif` spans in the content, shown in the jade gradient), and JetBrains Mono for labels, specs, dates and tags. Section labels are small uppercase letter-spaced text.
 - **Components:**
   - announcement bar, breadcrumbs
   - profile spec panel, proof cells

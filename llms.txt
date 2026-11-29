@@ -28,9 +28,8 @@
 - [Home](https://www.srigokulkrishnan.com/): overview, services, products, experience, testimonials
 - [Services](https://www.srigokulkrishnan.com/services): all engagements and how they run
 - [Projects](https://www.srigokulkrishnan.com/projects): products, client work and design case studies
-- [Experience](https://www.srigokulkrishnan.com/experience): professional timeline, skills and stack
 - [Journal](https://www.srigokulkrishnan.com/journal): writing and videos on building StayOnMap, Happenous and Cosmonus
-- [About](https://www.srigokulkrishnan.com/aboutme)
+- [About](https://www.srigokulkrishnan.com/aboutme): story, professional timeline, founder journey, skills and stack, how I use AI
 - [Contact](https://www.srigokulkrishnan.com/contact): book a discovery call or send a project brief
 
 ## Writing

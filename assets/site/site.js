@@ -7,9 +7,7 @@
   const toggle = document.querySelector('.theme-toggle');
   if (toggle) {
     toggle.addEventListener('click', () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
+      const dark = root.dataset.theme === 'dark';
       root.dataset.theme = dark ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
     });
@@ -24,10 +22,12 @@
   const menuBtn = document.querySelector('.menu-btn');
   const nav = document.querySelector('.nav');
   if (menuBtn && nav) {
-    const close = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+    const close = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.querySelector('path')?.setAttribute('d', 'M4 8h16M4 16h16'); };
     menuBtn.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
+      const icon = menuBtn.querySelector('path');
+      if (icon) icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16');
     });
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); menuBtn.focus(); } });
@@ -49,6 +49,30 @@
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add('in'));
+  }
+
+  // Track-record numbers count up once when they scroll into view (format is kept: "1,370", "7 · 20", "9+").
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.proof-n');
+  if (!calm && counters.length && 'IntersectionObserver' in window) {
+    const run = (el) => {
+      const text = el.textContent;
+      const nums = [...text.matchAll(/\d[\d,]*/g)].map((m) => ({ s: m[0], v: +m[0].replace(/,/g, '') }));
+      if (!nums.length) return;
+      const t0 = performance.now(), dur = 1100;
+      const fmt = (n, like) => (like.includes(',') ? n.toLocaleString('en-US') : String(n));
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        let i = 0;
+        el.textContent = text.replace(/\d[\d,]*/g, () => { const n = nums[i++]; return fmt(Math.round(n.v * e), n.s); });
+        if (k < 1) requestAnimationFrame(step); else el.textContent = text;
+      };
+      requestAnimationFrame(step);
+    };
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { run(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => { el.style.fontVariantNumeric = 'tabular-nums'; co.observe(el); });
   }
 
   // Category filters (writing).

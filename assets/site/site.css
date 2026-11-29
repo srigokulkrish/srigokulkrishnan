@@ -1,6 +1,6 @@
 /* Sri Gokul Krishnan — product engineering site. Design system.
    One stylesheet for every page. Tokens first; every component below is built only from them.
-   Type: Inter Tight (display), Inter (text), Instrument Serif (one accent word), JetBrains Mono (technical labels). */
+   Type: Space Grotesk (display), Inter (text), Instrument Serif (one accent word), JetBrains Mono (technical labels). */
 
 :root {
   --bg: #f8f7f4;
@@ -9,19 +9,24 @@
   --ink: #171715;
   --ink-2: #45453f;
   --muted: #6b6a63;          /* 5.2:1 on --bg */
-  --line: #e4e2dc;
-  --line-strong: #d2d0c8;
-  --accent: #c2410c;         /* calm burnt orange, 5.2:1 on --bg */
+  --line: #dbd8d0;
+  --line-strong: #c5c2b8;
+  --accent: #007a52;         /* deep jade, the primary colour; 5.0:1 on --bg, 5.4:1 under white text */
   --accent-ink: #ffffff;
-  --accent-strong: #9a3412;
-  --accent-soft: #fbeee6;
+  --accent-strong: #00603f;
+  --accent-soft: #e2f4ec;
+  --accent-2: #00a86b;       /* classic jade, only in gradients, glows and the swash */
+  --art-base: #007a52;       /* call-to-action block */
+  --art-hi: #00c27c;
+  --art-deep: #00402a;
+  --art-shadow: #002619;
   --ok: #17794a;  --ok-soft: #e3f3ea;
   --warn: #8a5a00; --warn-soft: #f8eed9;
   --shadow: 0 1px 2px rgb(18 18 17 / .04), 0 10px 28px -14px rgb(18 18 17 / .16);
   --logo-filter: none;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Inter Tight", var(--font-sans);
+  --font-display: "Space Grotesk", var(--font-sans);
   --font-serif: var(--font-display);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -43,20 +48,10 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121211; --surface: #161615; --sunken: #1b1b19; --ink: #ecebe6; --ink-2: #c9c8c1;
-    --muted: #9d9b93; --line: #2a2a27; --line-strong: #3a3a36; --accent: #f0864f; --accent-ink: #160b07;
-    --accent-strong: #f5a273; --accent-soft: #2a1a11; --ok: #5fd29a; --ok-soft: #12291d; --warn: #f0c36a; --warn-soft: #2b2312;
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -16px rgb(0 0 0 / .6);
-    --logo-filter: invert(1) grayscale(1) brightness(1.6);
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --bg: #121211; --surface: #161615; --sunken: #1b1b19; --ink: #ecebe6; --ink-2: #c9c8c1;
-  --muted: #9d9b93; --line: #2a2a27; --line-strong: #3a3a36; --accent: #f0864f; --accent-ink: #160b07;
-  --accent-strong: #f5a273; --accent-soft: #2a1a11; --ok: #5fd29a; --ok-soft: #12291d; --warn: #f0c36a; --warn-soft: #2b2312;
+  --muted: #9d9b93; --line: #34342f; --line-strong: #47463f; --accent: #3fcf95; --accent-ink: #00170e;
+  --accent-strong: #6fdcb0; --accent-soft: #0f241b; --accent-2: #a6ecd0; --ok: #5fd29a; --ok-soft: #12291d; --warn: #f0c36a; --warn-soft: #2b2312;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -16px rgb(0 0 0 / .6);
   --logo-filter: invert(1) grayscale(1) brightness(1.6);
   color-scheme: dark;
@@ -158,10 +153,6 @@ p { margin: 0 0 1em; }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
-}
 .menu-btn { display: none; }
 @media (max-width: 980px) {
   .site-header .wrap { grid-template-columns: 1fr auto; height: 64px; }
@@ -926,7 +917,7 @@ main > .hero:first-child { border-top: 0; }
 /* These two are the page wrapper itself, not a block inside it: keep them centred. */
 .wrap.contact-grid { margin-inline: auto; padding-inline: var(--gutter); }
 .announce { background: #121211; color: #f1f0eb; }
-.announce a:hover { color: #f0864f; }
+.announce a:hover { color: #6fdcb0; }
 
 /* ---------- service page: delivery-focused ---------- */
 .svc-for { display: flex; gap: 14px; align-items: baseline; margin: -12px 0 28px; color: var(--ink-2); font-size: 15.5px; max-width: 70ch; }
@@ -1247,3 +1238,292 @@ main > .hero:first-child { border-top: 0; }
 /* Performance: the first screen paints immediately. Reveal animations apply only below the fold,
    so the hero headline and intro are never held back (they are the Largest Contentful Paint). */
 .js .hero .reveal, .js .case-hero .reveal, .js .article-head .reveal { opacity: 1; transform: none; transition: none; }
+
+/* Header polish: one control height, the active underline sits on the header rule,
+   a quieter wordmark tagline, and a one-line announcement on phones. */
+.announce-short { display: none; }
+.site-header .wrap { height: 64px; gap: 32px; }
+.wordmark { gap: 5px; font-size: 18px; }
+.wordmark span { font: 500 11.5px/1 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.header-actions { gap: 8px; }
+.header-actions .header-cta { min-height: 40px; height: 40px; padding: 0 18px; font-size: 14px; }
+@media (min-width: 981px) {
+  .nav { align-self: stretch; }
+  .nav a:not(.nav-cta) { display: flex; align-items: center; height: 100%; padding: 0 2px; }
+  .nav a::after { bottom: -1px; height: 2px; }
+}
+@media (max-width: 980px) {
+  .nav .nav-cta { border-radius: 0; background: var(--ink); color: var(--bg); }
+  .nav .nav-cta:hover { background: var(--accent); color: var(--bg); }
+}
+@media (max-width: 600px) {
+  .announce { font-size: 13px; }
+  .announce .wrap { flex-wrap: nowrap; gap: 10px; min-height: 36px; padding-block: 6px; }
+  .announce-long { display: none; }
+  .announce-short { display: inline; }
+}
+
+/* Hero headline: no offset left behind by the reveal (the hero paints immediately). */
+.js .hero h1.reveal { transform: none; }
+
+/* Headings in Space Grotesk: it runs wider than Inter Tight, so ease the tracking. */
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+.hero h1 { letter-spacing: -0.035em; line-height: 1.02; }
+.section-head h2 { letter-spacing: -0.025em; }
+
+/* "What you get" card: one type family, a clear heading, steps on a grid instead of a wrapping chain. */
+.get-head { display: grid; gap: 8px; padding: 22px 24px 20px; }
+.get-kicker { font: 600 12px/1.2 var(--font-sans); letter-spacing: .14em; color: var(--accent); }
+.get-title { font: 600 22px/1.2 var(--font-display); font-style: normal; letter-spacing: -0.02em; color: var(--ink); }
+.get-grid li { padding: 22px 24px; gap: 6px; }
+.get-icon { width: 36px; height: 36px; margin-bottom: 8px; border-color: var(--line); }
+.get-icon svg { width: 20px; height: 20px; }
+.get-grid h3 { font-size: 16px; }
+.get-grid p { font-size: 14px; color: var(--muted); }
+.get-flow { padding: 20px 24px 22px; gap: 14px; }
+.get-flow-label { font: 600 12px/1.2 var(--font-sans); letter-spacing: .14em; }
+.get-flow ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; }
+.get-flow li { font: 500 14px/1.3 var(--font-sans); color: var(--ink); gap: 8px; }
+.get-flow li::before { content: counter(step, decimal-leading-zero); width: auto; height: auto; margin: 0; border-radius: 0; background: none; color: var(--accent); font: 600 12px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.get-flow li:not(:last-child)::after { display: none; }
+.get-more { padding: 18px 24px; font-size: 15px; }
+@media (max-width: 640px) {
+  .get-head, .get-grid li, .get-flow, .get-more { padding-inline: 18px; }
+  .get-title { font-size: 20px; }
+  .get-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .get-grid li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; padding-block: 18px; }
+  .get-icon { margin: 0; }
+  .get-head { gap: 6px; }
+}
+/* Hero kicker: let it wrap as one line of text on phones rather than orphaning a word. */
+@media (max-width: 640px) { .hero .kicker { letter-spacing: .1em; font-size: 11.5px; } }
+.hero h1 { font-size: clamp(40px, 5.4vw, 74px); max-width: 16ch; }
+
+/* ---------- mobile spacing pass ---------- */
+.more-fields summary { min-height: 44px; }
+@media (max-width: 640px) {
+  /* A little more room at the screen edges and between sections. */
+  :root { --gutter: 20px; --strip: 28px; }
+  .section, .section--band { padding-block: 52px !important; }
+  .section > .wrap > :last-child.proof, .section > .wrap > :last-child.sx-list, .section > .wrap > :last-child.svc-rows, .section > .wrap > :last-child.stages, .section > .wrap > :last-child.how, .section > .wrap > :last-child.quotes, .section > .wrap > :last-child.caps, .section > .wrap > :last-child.post-list, .section > .wrap > :last-child.grid, .section > .wrap > :last-child.three, .handover, .phases, .layers figcaption, .pcards-more { margin-bottom: -52px; }
+  #writing .post-list, #videos .vgrid, #videos .vempty { margin-bottom: -52px; }
+  .hero { padding-block: 40px 52px; }
+  .section-head { margin-bottom: 28px; }
+
+  /* Button groups: full-width, equal buttons instead of ragged widths. */
+  .btns { flex-direction: column; align-items: stretch; gap: 10px; width: 100%; align-self: stretch; }
+  .section-head { flex-direction: column; align-items: stretch; }
+  .section-head > .btn { width: 100%; justify-content: center; }
+  .btns .btn { width: 100%; justify-content: center; text-align: center; line-height: 1.3; padding-block: 12px; }
+
+  /* Product card bar: the status badge wraps instead of touching the edge. */
+  .frame-bar { flex-wrap: wrap; gap: 6px 10px; padding-inline: 12px; }
+  .frame-bar .badge { white-space: normal; text-align: left; }
+
+  /* Footer: keep the last lines clear of the floating WhatsApp button. */
+  .site-footer { padding-bottom: 88px; }
+}
+
+/* ---------- product cards: clean image, one status line, calm metadata ---------- */
+.pcard-status { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; justify-self: start; margin: 0;
+  padding: 6px 12px 6px 10px; border: 1px solid var(--line-strong); background: var(--bg);
+  font: 500 13px/1.3 var(--font-sans); color: var(--ink-2); }
+.pcard-dot { width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, #2fbf71 20%, transparent); }
+.pcard-body { gap: 14px; }
+.pcard-body h3 { margin-top: 4px; }
+.pcard-body .card-kind { font: 500 14px/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: -6px; }
+.pcard-label { margin-top: 6px; font-size: 12px; }
+.pcard .chips li { font: 500 12.5px/1 var(--font-sans); color: var(--ink-2); background: var(--bg); border-color: var(--line); padding: 7px 10px; }
+.pcard-built { font: 400 13.5px/1.4 var(--font-sans); }
+.pcard-actions .btn { min-height: 44px; }
+@media (max-width: 640px) {
+  .pcard-body { padding: 24px var(--pad) 28px; }
+  .pcard-actions { flex-direction: column; }
+  .pcard-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Live dot: a soft ring that breathes out from the dot. */
+.pcard-dot { position: relative; box-shadow: none; }
+.pcard-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2fbf71; animation: live-ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes live-ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pcard-dot::after { animation: none; opacity: 0; } .pcard-dot { box-shadow: 0 0 0 3px color-mix(in srgb, #2fbf71 20%, transparent); } }
+
+/* =====================================================================
+   MICRO-INTERACTIONS (pass 2). Short, one easing curve, off for reduced motion.
+   ===================================================================== */
+/* Arrows lean the way they point. */
+.btn .arrow, .get-more .arrow, a .arrow { display: inline-block; transition: transform 280ms var(--ease-out); }
+.btn:hover .arrow, a:hover > .arrow, .get-more:hover .arrow { transform: translateX(4px); }
+.btn:hover .arrow:is([data-ext], .ext) { transform: translate(2px, -2px); }
+
+/* Header: theme icon turns, menu icon morphs to a close mark. */
+.theme-toggle svg { transition: transform 500ms var(--ease-out); }
+.theme-toggle:hover svg { transform: rotate(40deg); }
+.menu-btn svg { transition: transform 300ms var(--ease-out); }
+.menu-btn[aria-expanded="true"] svg { transform: rotate(90deg); }
+.nav.open a { animation: nav-in 360ms var(--ease-out) both; }
+.nav.open a:nth-child(2) { animation-delay: 30ms; } .nav.open a:nth-child(3) { animation-delay: 60ms; }
+.nav.open a:nth-child(4) { animation-delay: 90ms; } .nav.open a:nth-child(5) { animation-delay: 120ms; }
+.nav.open a:nth-child(6) { animation-delay: 150ms; } .nav.open a:nth-child(7) { animation-delay: 180ms; }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Links with an underline draw it from the left. */
+.footer-grid a:not(.btn), .hero-social a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color 200ms var(--ease-out), background-size 320ms var(--ease-out); }
+.footer-grid a:not(.btn):hover, .hero-social a:hover { background-size: 100% 1px; }
+
+/* Ticks pop in one after another when their list is revealed. */
+.js .reveal .ticks li::before, .js .ticks.reveal li::before { display: inline-block; transform: scale(0); transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1); }
+.js .reveal.in .ticks li::before, .js .ticks.reveal.in li::before { transform: scale(1); }
+.js .reveal.in .ticks li:nth-child(2)::before { transition-delay: 90ms; }
+.js .reveal.in .ticks li:nth-child(3)::before { transition-delay: 180ms; }
+.js .reveal.in .ticks li:nth-child(4)::before { transition-delay: 270ms; }
+.js .reveal.in .ticks li:nth-child(n+5)::before { transition-delay: 360ms; }
+
+/* Tags and chips: a quiet lift on hover. */
+.chips li { transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out), color 200ms; }
+.chips li:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+/* Brand logos come to full strength on hover. */
+.logos img { transition: opacity 300ms var(--ease-out), filter 300ms var(--ease-out); }
+.logos img:hover { opacity: 1; filter: grayscale(0) var(--logo-filter); }
+
+/* Proof stats and outcome cells: the accent line under the number grows on hover. */
+.proof-item { position: relative; }
+.proof-item::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
+.proof-item:hover::after { transform: scaleX(1); }
+
+/* FAQ and accordions: the plus turns into a minus with a turn. */
+.faq summary::after { transition: transform 300ms var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq summary { transition: color 200ms var(--ease-out); }
+.faq summary:hover { color: var(--accent); }
+
+/* Timeline: the current role's dot breathes like the live dot. */
+.tl-item:first-child::before { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); animation: tl-ping 2.4s var(--ease-out) infinite; }
+@keyframes tl-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+
+/* Form fields: the border warms on focus. */
+.field input, .field select, .field textarea { transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* WhatsApp button: slides up shortly after load, lifts on hover. */
+.wa-fab { animation: fab-in 600ms var(--ease-out) 900ms both; transition: transform 240ms var(--ease-out), background-color 240ms; }
+.wa-fab:hover { transform: translateY(-2px); }
+@keyframes fab-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Icon tiles in "What you get" and service rows lift a touch. */
+.get-grid li:hover .get-icon svg { transform: scale(1.08); }
+.get-icon svg { transition: transform 300ms var(--ease-out); }
+
+/* Reading progress on case studies and posts (supporting browsers only). */
+@supports (animation-timeline: scroll()) {
+  body:has(.case-hero, .article-head)::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; background: var(--accent);
+    transform-origin: left; transform: scaleX(0); animation: read-progress linear both; animation-timeline: scroll(root); }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover .arrow, a:hover > .arrow, .get-more:hover .arrow, .theme-toggle:hover svg, .menu-btn[aria-expanded="true"] svg,
+  .chips li:hover, .wa-fab:hover, .get-grid li:hover .get-icon svg, .faq details[open] summary::after { transform: none; }
+  .nav.open a, .wa-fab, .tl-item:first-child::before { animation: none; }
+  .js .reveal .ticks li::before { transform: none; transition: none; }
+  body::before { display: none; }
+}
+
+/* =====================================================================
+   ART DIRECTION: jade as the primary colour, with a little hand-made texture.
+   Glows behind the hero, paper grain, a drawn swash, gradient accent words, offset-shadow buttons.
+   ===================================================================== */
+
+/* Paper grain over everything, very faint. */
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: .035; filter: invert(1); }
+
+/* Hero: two soft colour fields drift slowly behind the copy. */
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.hero::before { width: min(620px, 70vw); aspect-ratio: 1; top: -6%; right: -8%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 65%);
+  animation: drift-a 22s ease-in-out infinite alternate; }
+.hero::after { width: min(460px, 60vw); aspect-ratio: 1; bottom: -30%; left: 18%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 65%);
+  animation: drift-b 26s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(-60px, 50px) scale(1.08); } }
+@keyframes drift-b { to { transform: translate(70px, -40px) scale(.94); } }
+
+/* Accent words: violet into magenta, set in the italic serif. */
+.serif, .hero h1 .serif { background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: .08em; }
+
+/* The hero's accent word gets a hand-drawn swash that draws itself in. */
+.hero h1 .serif { position: relative; display: inline-block; }
+.hero h1 .serif::after { content: ""; position: absolute; left: -2%; right: -4%; bottom: -.12em; height: .28em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 17C40 7 92 4 197 9M14 21c46-7 98-9 170-6' fill='none' stroke='%2300a86b' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+  clip-path: inset(0 100% 0 0); animation: swash 1100ms var(--ease-out) 500ms forwards; }
+@keyframes swash { to { clip-path: inset(0 0 0 0); } }
+:root[data-theme="dark"] .hero h1 .serif::after { filter: brightness(1.7) saturate(.8); }
+
+/* Kicker marks: a small four-point star. */
+.hero .kicker::before, .hero--page .kicker::before, .cta .kicker::before { content: "✦"; display: inline-block; margin-right: 8px; width: auto; height: auto; background: none; color: var(--accent); animation: twinkle 3.6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: rotate(0) scale(1); opacity: 1; } 50% { transform: rotate(45deg) scale(.8); opacity: .7; } }
+
+/* Buttons: violet primary; on hover they lift off an offset shadow, like a print slightly out of register. */
+.btn, .btn--accent, .header-actions .header-cta, .cta .btn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:hover, .btn--accent:hover, .header-actions .header-cta:hover, .cta .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.btn--ghost, .cta .btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.btn--ghost:hover, .cta .btn--ghost:hover { background: var(--surface); color: var(--accent); border-color: var(--accent); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+.btn:active, .btn--ghost:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--ink); }
+
+/* Cards answer hover with the same offset shadow, in violet. */
+.get, .pcard, .quote { transition: box-shadow 320ms var(--ease-out), transform 320ms var(--ease-out), background-color 240ms; }
+.get:hover { box-shadow: 6px 6px 0 var(--accent); transform: translate(-3px, -3px); }
+
+/* Call to action: a full violet block with a moving light. */
+.cta { position: relative; isolation: isolate; overflow: hidden; padding: clamp(32px, 6vw, 72px); color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, var(--art-hi) 0%, transparent 45%), radial-gradient(90% 120% at 0% 100%, var(--art-deep) 0%, transparent 55%), var(--art-base); }
+.cta::before { content: ""; position: absolute; inset: -40%; z-index: -1; background: conic-gradient(from 0deg, transparent, rgb(255 255 255 / .12), transparent 30%); animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.cta h2, .cta .kicker, .cta-lead, .cta-mail, .cta-points li, .cta a:not(.btn) { color: #fff; }
+.cta .kicker::before { color: #fff; }
+.cta-lead, .cta-mail { color: rgb(255 255 255 / .86); }
+.cta .serif { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.cta-points li::before { color: #fff !important; }
+.cta .btn { background: #fff; border-color: #fff; color: var(--art-deep); }
+.cta .btn:hover { background: #fff; border-color: #fff; color: var(--art-deep); box-shadow: 4px 4px 0 var(--art-shadow); }
+.cta .btn--ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .7); }
+.cta .btn--ghost:hover { background: transparent; color: #fff; border-color: #fff; box-shadow: 4px 4px 0 var(--art-shadow); }
+
+/* Section numbers and the proof figures pick up the colour. */
+.kicker--num b { color: var(--accent); }
+.proof-n { background: linear-gradient(100deg, var(--ink) 40%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+/* Image hover: a brief violet wash. */
+.pcard-media, .card-media { position: relative; }
+.pcard-media::after, .card-media::after { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: color; opacity: 0; transition: opacity 500ms var(--ease-out); pointer-events: none; }
+.pcard:hover .pcard-media::after, .card:hover .card-media::after { opacity: .18; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after, .cta::before, .hero .kicker::before, .hero--page .kicker::before, .cta .kicker::before { animation: none; }
+  .hero h1 .serif::after { animation: none; clip-path: none; }
+  .btn:hover, .btn--ghost:hover, .get:hover { transform: none; }
+}
+@media print { body::after, .hero::before, .hero::after { display: none; } }
+
+/* "What you get": a single list (icon, then title and line), on every screen size. */
+.get-grid { grid-template-columns: 1fr; }
+.get-grid li, .get-grid li:nth-child(odd) { border-right: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; row-gap: 3px; align-items: start; padding: 16px 24px; }
+.get-grid .get-icon { grid-row: span 2; margin: 2px 0 0; }
+.get-grid h3 { font-size: 16px; line-height: 1.3; }
+.get-grid p { font-size: 14px; }
+@media (max-width: 640px) { .get-grid li, .get-grid li:nth-child(odd) { padding: 16px 18px; } }
+
+/* Hover states stay in the jade family: no black fills or black shadows. */
+.btn:hover, .btn--accent:hover, .header-actions .header-cta:hover { box-shadow: 4px 4px 0 var(--accent-2); }
+.btn:active, .btn--accent:active, .header-actions .header-cta:active { box-shadow: 0 0 0 var(--accent-2); }
+.get-more:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* Secondary buttons: jade outline and text instead of black; hover fills a pale jade. */
+.btn--ghost { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); box-shadow: 4px 4px 0 var(--accent-2); }

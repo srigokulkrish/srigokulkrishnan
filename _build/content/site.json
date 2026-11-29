@@ -29,6 +29,7 @@
     "availability": {
       "enabled": true,
       "text": "Available for product design, development and AI integration engagements.",
+      "short": "Available for new projects.",
       "cta": "Discuss your project"
     },
     "booking_url": "",
